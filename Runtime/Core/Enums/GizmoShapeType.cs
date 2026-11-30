@@ -1,0 +1,20 @@
+namespace MUD.Modules.RuntimeGizmos2D
+{
+    public enum GizmoShapeType : byte
+    {
+        Circle = 0,
+        Ellipse = 1,
+        Rectangle = 2,
+        Triangle = 3,
+        Polygon = 4,
+        Sector = 5,
+        Line = 6,
+        Polyline = 7,
+        Arc = 8,
+        Capsule = 9,
+        Bezier = 10,
+        Arrow = 11,
+        RoundedRectangle = 12,
+        Text = 13,
+    }
+}
