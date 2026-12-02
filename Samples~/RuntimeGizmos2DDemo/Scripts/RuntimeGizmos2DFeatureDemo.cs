@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -32,25 +33,25 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             public GizmoId Id;
         }
 
-        // Radix Slate + Grass (light technical doc), hard corners.
-        static readonly Color Slate1 = new Color(0.984f, 0.988f, 0.992f, 1f);   // #FCFCFD app bg
-        static readonly Color Slate2 = new Color(0.973f, 0.976f, 0.980f, 1f);   // #F9F9FB panel bg
-        static readonly Color Slate3 = new Color(0.945f, 0.953f, 0.961f, 1f);   // #F1F3F5 subtle bg
-        static readonly Color Slate4 = new Color(0.925f, 0.933f, 0.941f, 1f);   // #ECEEF0 inner border
-        static readonly Color Slate6 = new Color(0.875f, 0.890f, 0.902f, 1f);   // #DFE3E6 border
-        static readonly Color Slate11 = new Color(0.408f, 0.439f, 0.463f, 1f);  // #687076 secondary text
-        static readonly Color Slate12 = new Color(0.067f, 0.094f, 0.110f, 1f);  // #11181C primary text
-        static readonly Color Grass3 = new Color(0.914f, 0.965f, 0.914f, 1f);   // #E9F6E9 accent soft bg
-        static readonly Color Grass9 = new Color(0.275f, 0.655f, 0.345f, 1f);   // #46A758 accent
-        static readonly Color Grass11 = new Color(0.165f, 0.494f, 0.231f, 1f);  // #2A7E3B accent text
+        // Radix Slate + Grass (light technical doc)
+        static readonly Color Slate1 = new Color(0.984f, 0.988f, 0.992f, 1f);
+        static readonly Color Slate2 = new Color(0.973f, 0.976f, 0.980f, 1f);
+        static readonly Color Slate3 = new Color(0.945f, 0.953f, 0.961f, 1f);
+        static readonly Color Slate4 = new Color(0.925f, 0.933f, 0.941f, 1f);
+        static readonly Color Slate6 = new Color(0.875f, 0.890f, 0.902f, 1f);
+        static readonly Color Slate11 = new Color(0.408f, 0.439f, 0.463f, 1f);
+        static readonly Color Slate12 = new Color(0.067f, 0.094f, 0.110f, 1f);
+        static readonly Color Grass3 = new Color(0.914f, 0.965f, 0.914f, 1f);
+        static readonly Color Grass9 = new Color(0.275f, 0.655f, 0.345f, 1f);
+        static readonly Color Grass11 = new Color(0.165f, 0.494f, 0.231f, 1f);
         static readonly Color White = Color.white;
 
         readonly DemoPage[] _pages =
         {
-            new DemoPage { id = "quickstart", title = "Quick Start", description = "最小接入示例。\n\n• 添加 RuntimeGizmos2DManager\n• 通过 GizmoStore 创建形状\n• 每帧由 ALINE 渲染\n\n这是最基础的使用方式。" },
-            new DemoPage { id = "gallery", title = "Shape Gallery", description = "内置 2D 形状展示。\n\n• Fill / Stroke / FillAndStroke\n• Screen/World stroke width\n• Dash 虚线\n• Rotation / Rounded / Bezier / Arrow / Text\n\n用于确认形状覆盖和样式语义。" },
-            new DemoPage { id = "sprites", title = "Sprite Hints", description = "Sprite bounds 运行时提示（主要用例）。\n\n• 运行时状态，不持久化\n• 点击选择高亮\n• 显示/隐藏/重建\n\n适合地图编辑器中的对象提示。" },
-            new DemoPage { id = "editing", title = "Dynamic Editing", description = "运行时编辑与查询。\n\n• 拖拽移动形状\n• HitTest 选中\n• Layer 可见性\n• Camera culling\n• Delete / Reset\n\n验证 Store 更新与渲染联动。" },
+            new DemoPage { id = "quickstart", title = "Quick Start", description = "Minimal setup example.\n\n• Add RuntimeGizmos2DManager\n• Create shapes via GizmoStore\n• ALINE renders every frame\n\nUse this as the basic integration reference." },
+            new DemoPage { id = "gallery", title = "Shape Gallery", description = "Built-in 2D shape showcase.\n\n• Fill / Stroke / FillAndStroke\n• Screen/World stroke width\n• Dashed stroke\n• Rotation / Rounded / Bezier / Arrow / Text\n\nUse this to verify shape coverage and style semantics." },
+            new DemoPage { id = "sprites", title = "Sprite Hints", description = "Runtime sprite bounds hints (primary use case).\n\n• Runtime-only state, no persistence\n• Click to select and highlight\n• Show/Hide/Rebuild\n\nUseful for map editor object hints." },
+            new DemoPage { id = "editing", title = "Dynamic Editing", description = "Runtime editing and queries.\n\n• Drag shapes to move\n• HitTest selection\n• Layer visibility\n• Camera culling\n• Delete / Reset\n\nValidates store updates and rendering sync." },
         };
 
         readonly List<Button> _navButtons = new List<Button>();
@@ -61,12 +62,12 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
         RuntimeGizmos2DManager _manager;
         int _currentPage = -1;
 
-        GameObject _uiRoot;
-        RectTransform _navContent;
-        RectTransform _controlsContent;
-        Text _titleText;
-        Text _descText;
-        Text _statsText;
+        [SerializeField] GameObject uiRoot;
+        [SerializeField] RectTransform navContent;
+        [SerializeField] RectTransform controlsContent;
+        [SerializeField] TextMeshProUGUI titleText;
+        [SerializeField] TextMeshProUGUI descText;
+        [SerializeField] TextMeshProUGUI statsText;
 
         bool _showFill = true;
         bool _showStroke = true;
@@ -79,6 +80,8 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
         int _selectedEdit = -1;
         bool _layer1Visible = true;
         Vector3 _lastMouseWorld;
+
+        static TMP_FontAsset _font;
 
         void Awake()
         {
@@ -125,12 +128,13 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
                 bool selected = i == index;
                 var img = _navButtons[i].GetComponent<Image>();
                 if (img != null) img.color = selected ? Grass9 : Slate3;
-                var txt = _navButtons[i].GetComponentInChildren<Text>();
+                var txt = _navButtons[i].GetComponentInChildren<TextMeshProUGUI>();
                 if (txt != null) txt.color = selected ? White : Slate12;
             }
+
             var page = _pages[index];
-            if (_titleText != null) _titleText.text = page.title;
-            if (_descText != null) _descText.text = page.description;
+            if (titleText != null) titleText.text = page.title;
+            if (descText != null) descText.text = page.description;
             RebuildPage();
             BuildControls();
         }
@@ -162,6 +166,7 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
                 if (_sprites[i] != null) DestroyObj(_sprites[i].gameObject);
             }
             _sprites.Clear();
+
             var cam = GetComponent<Camera>();
             if (cam != null)
             {
@@ -386,48 +391,48 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
 
         void BuildControls()
         {
-            if (_controlsContent == null) return;
-            foreach (Transform c in _controlsContent) DestroyObj(c.gameObject);
+            if (controlsContent == null) return;
+            foreach (Transform c in controlsContent) DestroyObj(c.gameObject);
             if (_currentPage < 0) return;
             string id = _pages[_currentPage].id;
             switch (id)
             {
                 case "quickstart":
-                    CreateHint("最小示例无需参数。可用鼠标中键拖拽、滚轮缩放、R 重置相机。");
+                    CreateHint("Minimal example with no parameters.\nUse MMB drag, mouse wheel, and R to control camera.");
                     break;
                 case "gallery":
                     CreateEnumControl("Fill", new[] { "Off", "On" }, () => _showFill ? 1 : 0, v => { _showFill = v == 1; if (!_showFill && !_showStroke) _showStroke = true; RebuildPage(); BuildControls(); });
                     CreateEnumControl("Stroke", new[] { "Off", "On" }, () => _showStroke ? 1 : 0, v => { _showStroke = v == 1; if (!_showFill && !_showStroke) _showFill = true; RebuildPage(); BuildControls(); });
                     CreateEnumControl("Width", new[] { "1", "2", "4" }, () => _widthIndex, v => { _widthIndex = v; RebuildPage(); BuildControls(); });
-                    CreateHint("F/S/W 快捷键也可切换。展示所有内置形状类型。");
+                    CreateHint("Shows all built-in shape types. F/S/W shortcuts also work.");
                     break;
                 case "sprites":
                     CreateEnumControl("Hints", new[] { "Off", "On" }, () => _showHints ? 1 : 0, v => { _showHints = v == 1; for (int i = 0; i < _hintEntries.Count; i++) _manager.Store.SetVisible(_hintEntries[i].Id, _showHints); BuildControls(); });
                     CreateActionButton("Rebuild Hints", () => { RebuildHints(); BuildControls(); });
-                    CreateHint("左键点击 Sprite 选中，高亮显示边框。H 可切换显示。");
+                    CreateHint("Left click a sprite to select it. H toggles hint visibility.");
                     break;
                 case "editing":
                     CreateEnumControl("Culling", new[] { "Off", "On" }, () => _manager.UseCameraCulling ? 1 : 0, v => { _manager.UseCameraCulling = v == 1; BuildControls(); });
-                    CreateEnumControl("Layer1", new[] { "Hidden", "Visible" }, () => _layer1Visible ? 1 : 0, v => {
+                    CreateEnumControl("Layer 1", new[] { "Hidden", "Visible" }, () => _layer1Visible ? 1 : 0, v => {
                         _layer1Visible = v == 1;
                         for (int i = 0; i < _entries.Count; i++)
                             if (_entries[i].Layer == 1) _manager.Store.SetVisible(_entries[i].Id, _layer1Visible);
                         BuildControls();
                     });
                     CreateActionButton("Reset Scene", () => { RebuildPage(); BuildControls(); });
-                    CreateHint("左键拖拽移动，Delete 删除选中，Backspace 重置。");
+                    CreateHint("Drag to move. Delete removes selected. Backspace resets page.");
                     break;
             }
         }
 
         void UpdateStats()
         {
-            if (_statsText == null) return;
+            if (statsText == null) return;
             string id = _currentPage >= 0 ? _pages[_currentPage].id : "";
             string extra = "";
             if (id == "sprites") extra = $"Sprites: {_sprites.Count}  Selected: {(_selectedSprite >= 0 ? _selectedSprite.ToString() : "none")}  Visible: {_showHints}\n";
             else if (id == "editing") extra = $"Selected: {(_selectedEdit >= 0 ? _entries[_selectedEdit].Type.ToString() : "none")}  Culling: {_manager.UseCameraCulling}  Layer1: {_layer1Visible}\n";
-            _statsText.text =
+            statsText.text =
                 extra +
                 $"Store count: {_manager.Store.Count}  Version: {_manager.Store.Version}\n" +
                 $"Camera: orthoSize={GetComponent<Camera>().orthographicSize:F2}\n" +
@@ -442,19 +447,57 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
         void EnsureUI()
         {
             EnsureEventSystem();
-            if (_uiRoot != null) return;
-            var existing = GameObject.Find("RuntimeGizmos2DFeatureDemoUI");
-            if (existing != null)
+            BindSceneUI();
+            if (uiRoot != null && navContent != null && controlsContent != null && titleText != null && descText != null && statsText != null)
             {
-                _uiRoot = existing;
-                BindUI(existing);
                 BuildNavButtons();
                 BuildControls();
                 return;
             }
+            BuildFallbackUI();
+            BuildNavButtons();
+            BuildControls();
+        }
 
-            var canvasGO = new GameObject("RuntimeGizmos2DFeatureDemoUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            _uiRoot = canvasGO;
+        void BindSceneUI()
+        {
+            if (uiRoot == null)
+            {
+                var found = GameObject.Find("DemoUI");
+                if (found != null) uiRoot = found;
+            }
+            if (uiRoot == null) return;
+
+            if (navContent == null) navContent = FindChildRect(uiRoot.transform, "NavContent");
+            if (controlsContent == null) controlsContent = FindChildRect(uiRoot.transform, "ControlsContent");
+            if (titleText == null) titleText = FindChildTmp(uiRoot.transform, "TitleText");
+            if (descText == null) descText = FindChildTmp(uiRoot.transform, "DescText");
+            if (statsText == null) statsText = FindChildTmp(uiRoot.transform, "StatsText");
+        }
+
+        static RectTransform FindChildRect(Transform root, string name)
+        {
+            var t = FindChild(root, name);
+            return t != null ? t.GetComponent<RectTransform>() : null;
+        }
+
+        static TextMeshProUGUI FindChildTmp(Transform root, string name)
+        {
+            var t = FindChild(root, name);
+            return t != null ? t.GetComponent<TextMeshProUGUI>() : null;
+        }
+
+        static Transform FindChild(Transform root, string name)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name == name) return t;
+            return null;
+        }
+
+        void BuildFallbackUI()
+        {
+            var canvasGO = new GameObject("DemoUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            uiRoot = canvasGO;
             var canvas = canvasGO.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 100;
@@ -466,40 +509,65 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             var root = canvasGO.GetComponent<RectTransform>();
             root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.offsetMin = Vector2.zero; root.offsetMax = Vector2.zero;
 
-            var left = CreatePanel(root, "LeftNav", Slate2);
-            SetRect(left, 0, 0, 0, 1, 0, 0, 260, 0);
-            AddBorder(left.gameObject, Slate6);
-            CreateText(left, "NavTitle", "RuntimeGizmos2D", 20, FontStyle.Bold, Slate12, TextAnchor.MiddleLeft, new Vector2(16, -16), new Vector2(220, 32));
-            var navScroll = CreateScroll(left, "NavScroll", new Vector2(0, 0), new Vector2(1, 1), new Vector2(8, 8), new Vector2(-8, -56));
-            _navContent = navScroll.content;
+            var hlg = root.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.padding = new RectOffset(12, 12, 12, 12);
+            hlg.spacing = 12;
+            hlg.childControlWidth = true; hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false; hlg.childForceExpandHeight = true;
 
-            var right = CreatePanel(root, "RightInfo", Slate2);
-            SetRect(right, 1, 1, 0, 1, -360, 0, 0, 0);
-            AddBorder(right.gameObject, Slate6);
-            _titleText = CreateText(right, "Title", "", 22, FontStyle.Bold, Slate12, TextAnchor.UpperLeft, new Vector2(16, -16), new Vector2(328, 36));
-            _descText = CreateText(right, "Desc", "", 14, FontStyle.Normal, Slate11, TextAnchor.UpperLeft, new Vector2(16, -60), new Vector2(328, 220));
-            _descText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            _descText.verticalOverflow = VerticalWrapMode.Overflow;
+            // Left nav
+            var left = CreatePanel(root, "LeftNav", Slate2, true);
+            var leftLE = left.gameObject.AddComponent<LayoutElement>();
+            leftLE.preferredWidth = 260; leftLE.flexibleWidth = 0; leftLE.flexibleHeight = 1;
+            var leftVLG = left.gameObject.AddComponent<VerticalLayoutGroup>();
+            leftVLG.padding = new RectOffset(12, 12, 12, 12); leftVLG.spacing = 8;
+            leftVLG.childControlWidth = true; leftVLG.childControlHeight = true;
+            leftVLG.childForceExpandWidth = true; leftVLG.childForceExpandHeight = false;
 
-            CreateText(right, "CtrlTitle", "参数", 16, FontStyle.Bold, Slate12, TextAnchor.UpperLeft, new Vector2(16, -290), new Vector2(328, 24));
-            var ctrlScroll = CreateScroll(right, "CtrlScroll", new Vector2(0, 0), new Vector2(1, 1), new Vector2(8, 180), new Vector2(-8, -320));
-            _controlsContent = ctrlScroll.content;
+            var navTitle = CreateText(left, "NavTitle", "RuntimeGizmos2D", 20, FontStyles.Bold, Slate12, TextAlignmentOptions.Left);
+            AddLE(navTitle.gameObject, -1, -1, 1, -1, 32, 0);
 
-            _statsText = CreateText(right, "Stats", "", 13, FontStyle.Normal, Grass11, TextAnchor.UpperLeft, new Vector2(16, -700), new Vector2(328, 140));
-            _statsText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            _statsText.verticalOverflow = VerticalWrapMode.Overflow;
+            var navScroll = CreateScroll(left, "NavScroll");
+            AddLE(navScroll.scroll.gameObject, -1, -1, 1, -1, -1, 1);
+            navContent = navScroll.content;
+            navContent.name = "NavContent";
 
-            BuildNavButtons();
-            BuildControls();
-        }
+            // Middle spacer
+            var middle = new GameObject("Middle", typeof(RectTransform), typeof(LayoutElement));
+            middle.transform.SetParent(root, false);
+            var midLE = middle.GetComponent<LayoutElement>();
+            midLE.flexibleWidth = 1; midLE.flexibleHeight = 1;
 
-        void BindUI(GameObject root)
-        {
-            _navContent = root.transform.Find("LeftNav/NavScroll/Viewport/Content")?.GetComponent<RectTransform>();
-            _controlsContent = root.transform.Find("RightInfo/CtrlScroll/Viewport/Content")?.GetComponent<RectTransform>();
-            _titleText = root.transform.Find("RightInfo/Title")?.GetComponent<Text>();
-            _descText = root.transform.Find("RightInfo/Desc")?.GetComponent<Text>();
-            _statsText = root.transform.Find("RightInfo/Stats")?.GetComponent<Text>();
+            // Right panel
+            var right = CreatePanel(root, "RightInfo", Slate2, true);
+            var rightLE = right.gameObject.AddComponent<LayoutElement>();
+            rightLE.preferredWidth = 360; rightLE.flexibleWidth = 0; rightLE.flexibleHeight = 1;
+            var rightVLG = right.gameObject.AddComponent<VerticalLayoutGroup>();
+            rightVLG.padding = new RectOffset(16, 16, 16, 16); rightVLG.spacing = 8;
+            rightVLG.childControlWidth = true; rightVLG.childControlHeight = true;
+            rightVLG.childForceExpandWidth = true; rightVLG.childForceExpandHeight = false;
+
+            titleText = CreateText(right, "TitleText", "", 22, FontStyles.Bold, Slate12, TextAlignmentOptions.TopLeft);
+            AddLE(titleText.gameObject, -1, -1, 1, -1, 34, 0);
+
+            descText = CreateText(right, "DescText", "", 14, FontStyles.Normal, Slate11, TextAlignmentOptions.TopLeft);
+            descText.enableWordWrapping = true;
+            descText.overflowMode = TextOverflowModes.Overflow;
+            AddLE(descText.gameObject, -1, -1, 1, 80, 160, 0);
+
+            var ctrlTitle = CreateText(right, "CtrlTitle", "Parameters", 15, FontStyles.Bold, Slate12, TextAlignmentOptions.Left);
+            AddLE(ctrlTitle.gameObject, -1, -1, 1, -1, 26, 0);
+
+            var ctrlScroll = CreateScroll(right, "CtrlScroll");
+            AddLE(ctrlScroll.scroll.gameObject, -1, -1, 1, 120, -1, 1);
+            ctrlScroll.scroll.gameObject.AddComponent<RectMask2D>();
+            controlsContent = ctrlScroll.content;
+            controlsContent.name = "ControlsContent";
+
+            statsText = CreateText(right, "StatsText", "", 12, FontStyles.Normal, Grass11, TextAlignmentOptions.TopLeft);
+            statsText.enableWordWrapping = true;
+            statsText.overflowMode = TextOverflowModes.Overflow;
+            AddLE(statsText.gameObject, -1, -1, 1, 72, 96, 0);
         }
 
         void EnsureEventSystem()
@@ -511,14 +579,14 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
 
         void BuildNavButtons()
         {
-            if (_navContent == null) return;
-            foreach (Transform c in _navContent) DestroyObj(c.gameObject);
+            if (navContent == null) return;
+            foreach (Transform c in navContent) DestroyObj(c.gameObject);
             _navButtons.Clear();
             for (int i = 0; i < _pages.Length; i++)
             {
                 int idx = i;
                 var btnGO = new GameObject(_pages[i].id, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-                btnGO.transform.SetParent(_navContent, false);
+                btnGO.transform.SetParent(navContent, false);
                 btnGO.GetComponent<LayoutElement>().preferredHeight = 40;
                 var img = btnGO.GetComponent<Image>(); img.color = Slate3;
                 AddBorder(btnGO, Slate6);
@@ -530,7 +598,8 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
                 btn.colors = colors;
                 btn.onClick.AddListener(() => SelectPage(idx));
 
-                var txt = CreateText(btnGO.GetComponent<RectTransform>(), "Label", _pages[i].title, 15, FontStyle.Normal, Slate12, TextAnchor.MiddleLeft, Vector2.zero, Vector2.zero);
+                var txt = CreateText(btnGO.GetComponent<RectTransform>(), "Label", _pages[i].title, 15, FontStyles.Normal, Slate12, TextAlignmentOptions.MidlineLeft);
+                txt.enableWordWrapping = false;
                 var tr = txt.GetComponent<RectTransform>();
                 tr.anchorMin = Vector2.zero; tr.anchorMax = Vector2.one; tr.offsetMin = new Vector2(12, 0); tr.offsetMax = new Vector2(-12, 0);
                 _navButtons.Add(btn);
@@ -539,20 +608,21 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
 
         void CreateHint(string text)
         {
-            var go = new GameObject("Hint", typeof(RectTransform), typeof(Text), typeof(LayoutElement));
-            go.transform.SetParent(_controlsContent, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 60;
-            var t = go.GetComponent<Text>();
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 13; t.color = Slate11; t.alignment = TextAnchor.UpperLeft;
-            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+            var go = new GameObject("Hint", typeof(RectTransform), typeof(TextMeshProUGUI), typeof(LayoutElement));
+            go.transform.SetParent(controlsContent, false);
+            var le = go.GetComponent<LayoutElement>();
+            le.minHeight = 40; le.preferredHeight = -1; le.flexibleWidth = 1;
+            var t = go.GetComponent<TextMeshProUGUI>();
+            ApplyTmp(t);
+            t.fontSize = 13; t.color = Slate11; t.alignment = TextAlignmentOptions.TopLeft;
+            t.enableWordWrapping = true; t.overflowMode = TextOverflowModes.Overflow;
             t.text = text;
         }
 
         void CreateActionButton(string label, Action onClick)
         {
             var row = CreateRow(label);
-            CreateSmallButton(row, label, onClick, 180f);
+            CreateSmallButton(row, label, onClick, 160f);
         }
 
         void CreateEnumControl(string label, string[] options, Func<int> get, Action<int> set)
@@ -562,10 +632,10 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             {
                 int idx = i;
                 bool selected = get() == idx;
-                var btn = CreateSmallButton(row, options[i], () => set(idx), Mathf.Max(48, options[i].Length * 10 + 14));
+                var btn = CreateSmallButton(row, options[i], () => set(idx), Mathf.Max(52, options[i].Length * 10 + 16));
                 var img = btn.GetComponent<Image>();
                 if (img != null) img.color = selected ? Grass9 : Slate3;
-                var txt = btn.GetComponentInChildren<Text>();
+                var txt = btn.GetComponentInChildren<TextMeshProUGUI>();
                 if (txt != null) txt.color = selected ? White : Slate12;
             }
         }
@@ -573,26 +643,30 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
         RectTransform CreateRow(string label)
         {
             var go = new GameObject(label, typeof(RectTransform), typeof(LayoutElement), typeof(HorizontalLayoutGroup));
-            go.transform.SetParent(_controlsContent, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 32;
+            go.transform.SetParent(controlsContent, false);
+            var le = go.GetComponent<LayoutElement>();
+            le.minHeight = 32; le.preferredHeight = 32; le.flexibleWidth = 1;
             var hlg = go.GetComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 4; hlg.childControlWidth = true; hlg.childControlHeight = true; hlg.childForceExpandWidth = false; hlg.childForceExpandHeight = true;
-            hlg.padding = new RectOffset(2, 2, 2, 2);
+            hlg.spacing = 6; hlg.childControlWidth = true; hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false; hlg.childForceExpandHeight = true;
+            hlg.padding = new RectOffset(0, 0, 0, 0);
 
-            var lbl = new GameObject("Label", typeof(RectTransform), typeof(Text), typeof(LayoutElement));
+            var lbl = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI), typeof(LayoutElement));
             lbl.transform.SetParent(go.transform, false);
-            lbl.GetComponent<LayoutElement>().preferredWidth = 64;
-            var t = lbl.GetComponent<Text>();
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.text = label; t.fontSize = 13; t.color = Slate11; t.alignment = TextAnchor.MiddleLeft;
+            lbl.GetComponent<LayoutElement>().preferredWidth = 72;
+            var t = lbl.GetComponent<TextMeshProUGUI>();
+            ApplyTmp(t);
+            t.text = label; t.fontSize = 13; t.color = Slate11; t.alignment = TextAlignmentOptions.MidlineLeft;
+            t.enableWordWrapping = false;
             return go.GetComponent<RectTransform>();
         }
 
-        Button CreateSmallButton(RectTransform parent, string text, Action onClick, float width = 48f)
+        Button CreateSmallButton(RectTransform parent, string text, Action onClick, float width = 56f)
         {
             var go = new GameObject(text, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
-            go.GetComponent<LayoutElement>().preferredWidth = width;
+            var le = go.GetComponent<LayoutElement>();
+            le.preferredWidth = width; le.preferredHeight = 28;
             var img = go.GetComponent<Image>(); img.color = Slate3;
             AddBorder(go, Slate6);
             var btn = go.GetComponent<Button>(); btn.targetGraphic = img;
@@ -601,80 +675,89 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             colors.fadeDuration = 0.05f; colors.colorMultiplier = 1f;
             btn.colors = colors;
             btn.onClick.AddListener(() => onClick());
-            var txtGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            var txtGO = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
             txtGO.transform.SetParent(go.transform, false);
             var rt = txtGO.GetComponent<RectTransform>();
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-            var txt = txtGO.GetComponent<Text>();
-            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            txt.text = text; txt.fontSize = 12; txt.color = Slate12; txt.alignment = TextAnchor.MiddleCenter;
+            var txt = txtGO.GetComponent<TextMeshProUGUI>();
+            ApplyTmp(txt);
+            txt.text = text; txt.fontSize = 12; txt.color = Slate12; txt.alignment = TextAlignmentOptions.Center;
+            txt.enableWordWrapping = false;
             return btn;
         }
 
-        static RectTransform CreatePanel(RectTransform parent, string name, Color color)
+        static LayoutElement AddLE(GameObject go, float minW = -1, float prefW = -1, float flexW = -1, float minH = -1, float prefH = -1, float flexH = -1)
+        {
+            var le = go.GetComponent<LayoutElement>();
+            if (le == null) le = go.AddComponent<LayoutElement>();
+            if (minW >= 0) le.minWidth = minW;
+            if (prefW >= 0) le.preferredWidth = prefW;
+            if (flexW >= 0) le.flexibleWidth = flexW;
+            if (minH >= 0) le.minHeight = minH;
+            if (prefH >= 0) le.preferredHeight = prefH;
+            if (flexH >= 0) le.flexibleHeight = flexH;
+            return le;
+        }
+
+        static RectTransform CreatePanel(RectTransform parent, string name, Color color, bool border)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
             go.GetComponent<Image>().color = color;
+            if (border) AddBorder(go, Slate6);
             return go.GetComponent<RectTransform>();
         }
 
         static void AddBorder(GameObject go, Color c)
         {
-            var o = go.AddComponent<Outline>();
-            o.effectColor = c;
-            o.effectDistance = new Vector2(1, -1);
-            o.useGraphicAlpha = false;
+            var o = go.GetComponent<Outline>();
+            if (o == null) o = go.AddComponent<Outline>();
+            o.effectColor = c; o.effectDistance = new Vector2(1, -1); o.useGraphicAlpha = false;
         }
 
-        static void SetRect(RectTransform rt, float anchorMinX, float anchorMaxX, float anchorMinY, float anchorMaxY, float offMinX, float offMinY, float offMaxX, float offMaxY)
+        static TextMeshProUGUI CreateText(RectTransform parent, string name, string text, float size, FontStyles style, Color color, TextAlignmentOptions align)
         {
-            rt.anchorMin = new Vector2(anchorMinX, anchorMinY);
-            rt.anchorMax = new Vector2(anchorMaxX, anchorMaxY);
-            rt.offsetMin = new Vector2(offMinX, offMinY);
-            rt.offsetMax = new Vector2(offMaxX, offMaxY);
-        }
-
-        static Text CreateText(RectTransform parent, string name, string text, int size, FontStyle style, Color color, TextAnchor anchor, Vector2 pos, Vector2 sizeDelta)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
-            var t = go.GetComponent<Text>();
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.text = text; t.fontSize = size; t.fontStyle = style; t.color = color; t.alignment = anchor;
-            var rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0, 1); rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 1);
-            rt.anchoredPosition = pos; rt.sizeDelta = sizeDelta;
+            var t = go.GetComponent<TextMeshProUGUI>();
+            ApplyTmp(t);
+            t.text = text; t.fontSize = size; t.fontStyle = style; t.color = color; t.alignment = align;
+            t.enableWordWrapping = true; t.overflowMode = TextOverflowModes.Overflow;
             return t;
         }
 
-        static (ScrollRect scroll, RectTransform content) CreateScroll(RectTransform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
+        static void ApplyTmp(TextMeshProUGUI t)
+        {
+            if (_font == null) _font = TMP_Settings.defaultFontAsset;
+            if (_font == null) _font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+            if (_font != null) t.font = _font;
+        }
+
+        static (ScrollRect scroll, RectTransform content) CreateScroll(RectTransform parent, string name)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(ScrollRect));
             go.transform.SetParent(parent, false);
             go.GetComponent<Image>().color = new Color(0, 0, 0, 0);
-            var rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = anchorMin; rt.anchorMax = anchorMax; rt.offsetMin = offsetMin; rt.offsetMax = offsetMax;
-
-            var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
+            var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D));
             viewport.transform.SetParent(go.transform, false);
             var vrt = viewport.GetComponent<RectTransform>();
             vrt.anchorMin = Vector2.zero; vrt.anchorMax = Vector2.one; vrt.offsetMin = Vector2.zero; vrt.offsetMax = Vector2.zero;
             viewport.GetComponent<Image>().color = Color.white;
-            viewport.GetComponent<Mask>().showMaskGraphic = false;
 
             var content = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
             content.transform.SetParent(viewport.transform, false);
             var crt = content.GetComponent<RectTransform>();
-            crt.anchorMin = new Vector2(0, 1); crt.anchorMax = new Vector2(1, 1); crt.pivot = new Vector2(0.5f, 1); crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+            crt.anchorMin = new Vector2(0, 1); crt.anchorMax = new Vector2(1, 1); crt.pivot = new Vector2(0.5f, 1);
+            crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
             var vlg = content.GetComponent<VerticalLayoutGroup>();
-            vlg.spacing = 4; vlg.childControlHeight = true; vlg.childControlWidth = true; vlg.childForceExpandHeight = false; vlg.childForceExpandWidth = true;
-            vlg.padding = new RectOffset(4, 4, 4, 4);
+            vlg.spacing = 6; vlg.childControlHeight = true; vlg.childControlWidth = true;
+            vlg.childForceExpandHeight = false; vlg.childForceExpandWidth = true;
+            vlg.padding = new RectOffset(0, 0, 0, 0);
             var csf = content.GetComponent<ContentSizeFitter>();
             csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             var sr = go.GetComponent<ScrollRect>();
-            sr.viewport = vrt; sr.content = crt; sr.horizontal = false; sr.vertical = true;
+            sr.viewport = vrt; sr.content = crt; sr.horizontal = false; sr.vertical = true; sr.movementType = ScrollRect.MovementType.Clamped;
             return (sr, crt);
         }
 
@@ -685,5 +768,3 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
         }
     }
 }
-
-
