@@ -32,13 +32,18 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             public GizmoId Id;
         }
 
-        static readonly Color BgPanel = new Color(0.18f, 0.20f, 0.19f, 0.96f);
-        static readonly Color BgPanel2 = new Color(0.25f, 0.28f, 0.26f, 1f);
-        static readonly Color BgSelect = new Color(0.28f, 0.46f, 0.36f, 1f);
-        static readonly Color BgHover = new Color(0.32f, 0.36f, 0.33f, 1f);
-        static readonly Color TextMain = new Color(0.92f, 0.95f, 0.93f, 1f);
-        static readonly Color TextDim = new Color(0.72f, 0.78f, 0.74f, 1f);
-        static readonly Color Accent = new Color(0.58f, 0.82f, 0.68f, 1f);
+        // Radix Slate + Grass (light technical doc), hard corners.
+        static readonly Color Slate1 = new Color(0.984f, 0.988f, 0.992f, 1f);   // #FCFCFD app bg
+        static readonly Color Slate2 = new Color(0.973f, 0.976f, 0.980f, 1f);   // #F9F9FB panel bg
+        static readonly Color Slate3 = new Color(0.945f, 0.953f, 0.961f, 1f);   // #F1F3F5 subtle bg
+        static readonly Color Slate4 = new Color(0.925f, 0.933f, 0.941f, 1f);   // #ECEEF0 inner border
+        static readonly Color Slate6 = new Color(0.875f, 0.890f, 0.902f, 1f);   // #DFE3E6 border
+        static readonly Color Slate11 = new Color(0.408f, 0.439f, 0.463f, 1f);  // #687076 secondary text
+        static readonly Color Slate12 = new Color(0.067f, 0.094f, 0.110f, 1f);  // #11181C primary text
+        static readonly Color Grass3 = new Color(0.914f, 0.965f, 0.914f, 1f);   // #E9F6E9 accent soft bg
+        static readonly Color Grass9 = new Color(0.275f, 0.655f, 0.345f, 1f);   // #46A758 accent
+        static readonly Color Grass11 = new Color(0.165f, 0.494f, 0.231f, 1f);  // #2A7E3B accent text
+        static readonly Color White = Color.white;
 
         readonly DemoPage[] _pages =
         {
@@ -89,7 +94,7 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             cam.orthographic = true;
             cam.orthographicSize = 7f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.94f, 0.96f, 0.95f, 1f);
+            cam.backgroundColor = Slate1;
             cam.transform.position = new Vector3(0f, 0f, -10f);
             if (GetComponent<Simple2DCameraController>() == null) gameObject.AddComponent<Simple2DCameraController>();
         }
@@ -117,8 +122,11 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             _currentPage = index;
             for (int i = 0; i < _navButtons.Count; i++)
             {
+                bool selected = i == index;
                 var img = _navButtons[i].GetComponent<Image>();
-                if (img != null) img.color = i == index ? BgSelect : BgPanel2;
+                if (img != null) img.color = selected ? Grass9 : Slate3;
+                var txt = _navButtons[i].GetComponentInChildren<Text>();
+                if (txt != null) txt.color = selected ? White : Slate12;
             }
             var page = _pages[index];
             if (_titleText != null) _titleText.text = page.title;
@@ -160,7 +168,7 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
                 cam.orthographic = true;
                 cam.orthographicSize = 7f;
                 cam.transform.position = new Vector3(0f, 0f, -10f);
-                cam.backgroundColor = new Color(0.94f, 0.96f, 0.95f, 1f);
+                cam.backgroundColor = Slate1;
             }
         }
 
@@ -458,24 +466,26 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             var root = canvasGO.GetComponent<RectTransform>();
             root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.offsetMin = Vector2.zero; root.offsetMax = Vector2.zero;
 
-            var left = CreatePanel(root, "LeftNav", BgPanel);
+            var left = CreatePanel(root, "LeftNav", Slate2);
             SetRect(left, 0, 0, 0, 1, 0, 0, 260, 0);
-            CreateText(left, "NavTitle", "RuntimeGizmos2D", 20, FontStyle.Bold, TextMain, TextAnchor.MiddleLeft, new Vector2(16, -16), new Vector2(220, 32));
+            AddBorder(left.gameObject, Slate6);
+            CreateText(left, "NavTitle", "RuntimeGizmos2D", 20, FontStyle.Bold, Slate12, TextAnchor.MiddleLeft, new Vector2(16, -16), new Vector2(220, 32));
             var navScroll = CreateScroll(left, "NavScroll", new Vector2(0, 0), new Vector2(1, 1), new Vector2(8, 8), new Vector2(-8, -56));
             _navContent = navScroll.content;
 
-            var right = CreatePanel(root, "RightInfo", BgPanel);
+            var right = CreatePanel(root, "RightInfo", Slate2);
             SetRect(right, 1, 1, 0, 1, -360, 0, 0, 0);
-            _titleText = CreateText(right, "Title", "", 22, FontStyle.Bold, TextMain, TextAnchor.UpperLeft, new Vector2(16, -16), new Vector2(328, 36));
-            _descText = CreateText(right, "Desc", "", 14, FontStyle.Normal, TextDim, TextAnchor.UpperLeft, new Vector2(16, -60), new Vector2(328, 220));
+            AddBorder(right.gameObject, Slate6);
+            _titleText = CreateText(right, "Title", "", 22, FontStyle.Bold, Slate12, TextAnchor.UpperLeft, new Vector2(16, -16), new Vector2(328, 36));
+            _descText = CreateText(right, "Desc", "", 14, FontStyle.Normal, Slate11, TextAnchor.UpperLeft, new Vector2(16, -60), new Vector2(328, 220));
             _descText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _descText.verticalOverflow = VerticalWrapMode.Overflow;
 
-            CreateText(right, "CtrlTitle", "参数", 16, FontStyle.Bold, TextMain, TextAnchor.UpperLeft, new Vector2(16, -290), new Vector2(328, 24));
+            CreateText(right, "CtrlTitle", "参数", 16, FontStyle.Bold, Slate12, TextAnchor.UpperLeft, new Vector2(16, -290), new Vector2(328, 24));
             var ctrlScroll = CreateScroll(right, "CtrlScroll", new Vector2(0, 0), new Vector2(1, 1), new Vector2(8, 180), new Vector2(-8, -320));
             _controlsContent = ctrlScroll.content;
 
-            _statsText = CreateText(right, "Stats", "", 13, FontStyle.Normal, Accent, TextAnchor.UpperLeft, new Vector2(16, -700), new Vector2(328, 140));
+            _statsText = CreateText(right, "Stats", "", 13, FontStyle.Normal, Grass11, TextAnchor.UpperLeft, new Vector2(16, -700), new Vector2(328, 140));
             _statsText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _statsText.verticalOverflow = VerticalWrapMode.Overflow;
 
@@ -510,16 +520,17 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
                 var btnGO = new GameObject(_pages[i].id, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
                 btnGO.transform.SetParent(_navContent, false);
                 btnGO.GetComponent<LayoutElement>().preferredHeight = 40;
-                var img = btnGO.GetComponent<Image>(); img.color = BgPanel2;
+                var img = btnGO.GetComponent<Image>(); img.color = Slate3;
+                AddBorder(btnGO, Slate6);
                 var btn = btnGO.GetComponent<Button>();
                 btn.targetGraphic = img;
                 var colors = btn.colors;
-                colors.normalColor = BgPanel2; colors.highlightedColor = BgHover; colors.selectedColor = BgSelect; colors.pressedColor = BgSelect;
+                colors.normalColor = Slate3; colors.highlightedColor = Slate4; colors.selectedColor = Grass9; colors.pressedColor = Grass9;
                 colors.colorMultiplier = 1f; colors.fadeDuration = 0.05f;
                 btn.colors = colors;
                 btn.onClick.AddListener(() => SelectPage(idx));
 
-                var txt = CreateText(btnGO.GetComponent<RectTransform>(), "Label", _pages[i].title, 15, FontStyle.Normal, TextMain, TextAnchor.MiddleLeft, Vector2.zero, Vector2.zero);
+                var txt = CreateText(btnGO.GetComponent<RectTransform>(), "Label", _pages[i].title, 15, FontStyle.Normal, Slate12, TextAnchor.MiddleLeft, Vector2.zero, Vector2.zero);
                 var tr = txt.GetComponent<RectTransform>();
                 tr.anchorMin = Vector2.zero; tr.anchorMax = Vector2.one; tr.offsetMin = new Vector2(12, 0); tr.offsetMax = new Vector2(-12, 0);
                 _navButtons.Add(btn);
@@ -533,7 +544,7 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             go.GetComponent<LayoutElement>().preferredHeight = 60;
             var t = go.GetComponent<Text>();
             t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 13; t.color = TextDim; t.alignment = TextAnchor.UpperLeft;
+            t.fontSize = 13; t.color = Slate11; t.alignment = TextAnchor.UpperLeft;
             t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.text = text;
         }
@@ -550,9 +561,12 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             for (int i = 0; i < options.Length; i++)
             {
                 int idx = i;
+                bool selected = get() == idx;
                 var btn = CreateSmallButton(row, options[i], () => set(idx), Mathf.Max(48, options[i].Length * 10 + 14));
                 var img = btn.GetComponent<Image>();
-                if (img != null) img.color = get() == idx ? BgSelect : BgPanel2;
+                if (img != null) img.color = selected ? Grass9 : Slate3;
+                var txt = btn.GetComponentInChildren<Text>();
+                if (txt != null) txt.color = selected ? White : Slate12;
             }
         }
 
@@ -570,7 +584,7 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             lbl.GetComponent<LayoutElement>().preferredWidth = 64;
             var t = lbl.GetComponent<Text>();
             t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.text = label; t.fontSize = 13; t.color = TextDim; t.alignment = TextAnchor.MiddleLeft;
+            t.text = label; t.fontSize = 13; t.color = Slate11; t.alignment = TextAnchor.MiddleLeft;
             return go.GetComponent<RectTransform>();
         }
 
@@ -579,10 +593,11 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             var go = new GameObject(text, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
             go.GetComponent<LayoutElement>().preferredWidth = width;
-            var img = go.GetComponent<Image>(); img.color = BgPanel2;
+            var img = go.GetComponent<Image>(); img.color = Slate3;
+            AddBorder(go, Slate6);
             var btn = go.GetComponent<Button>(); btn.targetGraphic = img;
             var colors = btn.colors;
-            colors.normalColor = BgPanel2; colors.highlightedColor = BgHover; colors.selectedColor = BgSelect; colors.pressedColor = BgSelect;
+            colors.normalColor = Slate3; colors.highlightedColor = Slate4; colors.selectedColor = Grass9; colors.pressedColor = Grass9;
             colors.fadeDuration = 0.05f; colors.colorMultiplier = 1f;
             btn.colors = colors;
             btn.onClick.AddListener(() => onClick());
@@ -592,7 +607,7 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
             var txt = txtGO.GetComponent<Text>();
             txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            txt.text = text; txt.fontSize = 12; txt.color = TextMain; txt.alignment = TextAnchor.MiddleCenter;
+            txt.text = text; txt.fontSize = 12; txt.color = Slate12; txt.alignment = TextAnchor.MiddleCenter;
             return btn;
         }
 
@@ -602,6 +617,14 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
             go.transform.SetParent(parent, false);
             go.GetComponent<Image>().color = color;
             return go.GetComponent<RectTransform>();
+        }
+
+        static void AddBorder(GameObject go, Color c)
+        {
+            var o = go.AddComponent<Outline>();
+            o.effectColor = c;
+            o.effectDistance = new Vector2(1, -1);
+            o.useGraphicAlpha = false;
         }
 
         static void SetRect(RectTransform rt, float anchorMinX, float anchorMaxX, float anchorMinY, float anchorMaxY, float offMinX, float offMinY, float offMaxX, float offMaxY)
@@ -662,3 +685,5 @@ namespace MUD.Modules.RuntimeGizmos2D.Samples
         }
     }
 }
+
+
