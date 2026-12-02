@@ -93,12 +93,14 @@ public sealed class RuntimeGizmos2DExample : MonoBehaviour
 
 ## 示例
 
-在 Package Manager 中导入 **RuntimeGizmos2D Demos**。示例包含：
+在 Package Manager 中导入 **RuntimeGizmos2D Demos**。示例为单个整合场景（`RuntimeGizmos2DFeatureDemo`），采用左侧功能导航、中间内容展示、右侧说明/参数面板的布局。
 
-- `00_QuickStart` - 最小 manager/store/style 接入。
-- `01_ShapeGallery` - 内置形状、填充/描边、虚线、旋转。
-- `02_SpriteHints` - Sprite bounds 提示、选择、显示/隐藏/重建。
-- `03_DynamicEditing` - 拖拽编辑、层级可见性、相机裁剪、删除/重置、`HitTest`。
+功能页：
+
+- **Quick Start** - 最小 manager/store/style 接入。
+- **Shape Gallery** - 内置形状、填充/描边、虚线、旋转。
+- **Sprite Hints** - Sprite bounds 提示、选择、显示/隐藏/重建。
+- **Dynamic Editing** - 拖拽编辑、层级可见性、相机裁剪、删除/重置、`HitTest`。
 
 ## 文档
 

@@ -358,25 +358,21 @@ namespace MUD.Modules.RuntimeGizmos2D
             float len = math.length(dir);
             if (len < 0.0001f) return;
 
-            if (style.HasDash)
-            {
-                // ALINE Arrow doesn't support dashing; compose with dashed line + solid head.
-                float2 n = dir / len;
-                float headLen = arrow.HeadLength > 0f ? arrow.HeadLength : math.min(len * 0.25f, 0.35f);
-                float headWid = arrow.HeadWidth > 0f ? arrow.HeadWidth : headLen * 0.6f;
-                float2 basePt = arrow.End - n * headLen;
-                float2 perp = new float2(-n.y, n.x) * (headWid * 0.5f);
-                DrawLine(arrow.Start, basePt, style, color, true, in context);
-                PushColor(color);
-                Drawing.Draw.ingame.xy.SolidTriangle(arrow.End, basePt + perp, basePt - perp);
-                PopColor();
-                return;
-            }
+            float2 n = dir / len;
+            float headLen = arrow.HeadLength > 0f ? arrow.HeadLength : math.min(len * 0.25f, 0.35f);
+            headLen = math.clamp(headLen, 0.0001f, len * 0.95f);
+            float headWid = arrow.HeadWidth > 0f ? arrow.HeadWidth : headLen * 0.6f;
+            float2 basePt = arrow.End - n * headLen;
+            float2 perp = new float2(-n.y, n.x) * (headWid * 0.5f);
 
-            float headSize = arrow.HeadLength > 0f ? arrow.HeadLength : math.max(0.1f, len * 0.2f);
+            DrawLine(arrow.Start, basePt, style, color, true, in context);
             PushColor(color);
-            // ALINE Arrow uses a single head size; we accept ALINE semantics per thin-wrapper plan.
-            Drawing.Draw.ingame.Arrow(new float3(arrow.Start, 0f), new float3(arrow.End, 0f), new float3(0f, 0f, 1f), headSize);
+            Drawing.Draw.ingame.xy.SolidTriangle(arrow.End, basePt + perp, basePt - perp);
+            // Draw head edges with the line shader to avoid color/AA mismatch vs shaft.
+            float2 left = basePt + perp;
+            float2 right = basePt - perp;
+            Drawing.Draw.ingame.xy.Line(left, arrow.End);
+            Drawing.Draw.ingame.xy.Line(arrow.End, right);
             PopColor();
         }
 
@@ -429,6 +425,16 @@ namespace MUD.Modules.RuntimeGizmos2D
                     _vector3Buffer.Add(_vector3Buffer[0]);
                 PushColor(color);
                 Drawing.Draw.ingame.DashedPolyline(_vector3Buffer, dash, gap);
+                if (closed && count > 2)
+                {
+                    float strokePx = ResolveStrokeWidth(style, context);
+                    float ppwu = context.PixelsPerWorldUnit;
+                    if (strokePx > 0f && ppwu > 0.0001f)
+                    {
+                        float radius = strokePx * 0.5f / ppwu;
+                        Drawing.Draw.ingame.xy.SolidCircle(vertices[0], radius);
+                    }
+                }
                 PopColor();
                 return;
             }
@@ -437,6 +443,17 @@ namespace MUD.Modules.RuntimeGizmos2D
             for (int i = 0; i < count; i++) tmp[i] = vertices[i];
             PushColor(color);
             Drawing.Draw.ingame.xy.Polyline(tmp, closed);
+            if (closed && count > 2)
+            {
+                float strokePx = ResolveStrokeWidth(style, context);
+                float ppwu = context.PixelsPerWorldUnit;
+                if (strokePx > 0f && ppwu > 0.0001f)
+                {
+                    // ALINE Polyline draws separate Lines; the closing corner (last->first) is not auto-joined.
+                    float radius = strokePx * 0.5f / ppwu;
+                    Drawing.Draw.ingame.xy.SolidCircle(vertices[0], radius);
+                }
+            }
             PopColor();
             tmp.Dispose();
         }

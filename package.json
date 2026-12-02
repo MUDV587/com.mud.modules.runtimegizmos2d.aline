@@ -34,7 +34,7 @@
   "samples": [
     {
       "displayName": "RuntimeGizmos2D Demos",
-      "description": "Quick start and functional demos for runtime 2D shape hints: shape gallery, sprite bounds hints, dynamic editing, visibility/layer/culling.",
+      "description": "Single-scene consolidated demo with feature pages: quick start, shape gallery, sprite hints, dynamic editing.",
       "path": "Samples~/RuntimeGizmos2DDemo"
     }
   ]

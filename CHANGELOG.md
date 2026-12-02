@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `GizmoStyle` with Fill/Stroke/FillAndStroke, Screen/World stroke space, ALINE `automaticJoins` mapping (`DisableAutomaticJoins`), and dash support.
 - `AlineGizmoRenderer` thin ALINE-backed renderer with screen-pixel stroke width, view culling, draw-order sorting, and render diagnostics.
 - `RuntimeGizmos2DManager` MonoBehaviour for easy runtime integration, camera culling, and screen hit testing.
-- `RuntimeGizmos2D Demos` sample with Quick Start, Shape Gallery, Sprite Hints, and Dynamic Editing scenes.
+- `RuntimeGizmos2D Demos` sample: single consolidated scene with feature pages (Quick Start, Shape Gallery, Sprite Hints, Dynamic Editing).
 
 ### Notes
 

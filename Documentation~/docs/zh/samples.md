@@ -2,12 +2,22 @@
 
 在 Package Manager 中导入 **RuntimeGizmos2D Demos**。
 
-## 包含场景
+## 场景
 
-- `00_QuickStart` - 最小 manager/store/style 接入。
-- `01_ShapeGallery` - 内置形状、填充/描边、虚线、旋转。
-- `02_SpriteHints` - Sprite bounds 提示、选择、显示/隐藏/重建。
-- `03_DynamicEditing` - 拖拽编辑、层级可见性、相机裁剪、删除/重置、`HitTest`。
+示例使用单个整合场景：`RuntimeGizmos2DFeatureDemo`。
+
+布局：
+
+- **左侧**：功能页列表
+- **中间**：运行时 gizmo 内容展示
+- **右侧**：说明与参数控制
+
+## 功能页
+
+- **Quick Start** - 最小 manager/store/style 接入。
+- **Shape Gallery** - 内置形状、填充/描边、虚线、旋转。
+- **Sprite Hints** - Sprite bounds 提示、选择、显示/隐藏/重建。
+- **Dynamic Editing** - 拖拽编辑、层级可见性、相机裁剪、删除/重置、`HitTest`。
 
 ## 预览
 

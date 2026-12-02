@@ -1,53 +1,44 @@
 # RuntimeGizmos2D Demos
 
-Playable demo scenes for `MUD.Modules.RuntimeGizmos2D`, a runtime 2D shape-hint/overlay system for sprite/map editors (no persistence, ALINE-backed rendering).
-
 ## Import & Play
 
-1. Import the **RuntimeGizmos2D Demos** sample from Unity Package Manager.
-2. Open any scene under `Samples/RuntimeGizmos2DDemo/Scenes/`.
-3. Press Play.
+1. Open **Package Manager** > `MUD.Modules.RuntimeGizmos2D` > **Samples** > import **RuntimeGizmos2D Demos**.
+2. Open `RuntimeGizmos2DFeatureDemo.unity`.
+3. Enter Play Mode.
 
-## Scenes
+## Scene
 
-### 00_QuickStart
-Minimal integration example:
-- Add `RuntimeGizmos2DManager` to an orthographic camera
-- Create basic shapes via `GizmoStore`
-- Use `GizmoStyle.Stroke/Fill/FillAndStroke`
+| Scene | Description |
+|-------|-------------|
+| `RuntimeGizmos2DFeatureDemo` | Single consolidated demo with left feature navigation, center content, and right description/parameter panel. |
 
-**Keys**: none (camera controls only)
+## Feature Pages
 
-### 01_ShapeGallery
-Demonstrates built-in shape types and style features:
-- Circle, Ellipse, Rectangle, RoundedRectangle, Triangle, Sector, Arc, Capsule, Bezier, Arrow, Line, Polygon, Polyline, Text
-- Fill / Stroke / Fill+Stroke
-- Dashed stroke, rotation, concave polygon
+### Quick Start
+- Minimal manager/store/style setup.
+- Shows basic shapes and runtime rendering.
 
-**Keys**: `F` toggle fill, `S` toggle stroke, `W` stroke width preset
+### Shape Gallery
+- All built-in shape types.
+- Fill/Stroke toggle, stroke width control.
+- Dashed stroke, rotation, rounded/bezier/arrow/text examples.
 
-### 02_SpriteHints
-Demonstrates the primary use case: runtime sprite shape hints.
-- Auto-creates SpriteRenderers and bounds hints
-- Click selection
-- Show/hide and rebuild hints
+### Sprite Hints
+- Primary use case: runtime sprite bounds hints.
+- Click to select, highlight selected hint.
+- Toggle visibility, rebuild hints.
 
-**Keys**: `H` toggle hints, `R` rebuild hints, Left click select
+### Dynamic Editing
+- Drag shapes with `HitTest`.
+- Layer visibility toggle, camera culling toggle.
+- Delete selected, reset scene.
 
-### 03_DynamicEditing
-Demonstrates runtime editing and visibility/culling behavior.
-- Move selected shape with mouse drag
-- Toggle camera culling, layer visibility
-- Delete selected shape, reset scene
-- Uses `GizmoStore.HitTest`
+## Controls
 
-**Keys**: Left drag move, `C` camera culling, `L` toggle layer 1 visibility, `Delete` remove selected, `Backspace` reset
-
-## Camera Controls (all scenes)
-
-- **MMB drag**: pan
+- **MMB drag**: pan camera
 - **Mouse wheel**: zoom
-- **R**: reset camera view
+- **R**: reset camera
+- Use the right panel for page-specific parameters.
 
 ## Notes
 

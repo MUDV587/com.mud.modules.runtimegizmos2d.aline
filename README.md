@@ -93,12 +93,14 @@ public sealed class RuntimeGizmos2DExample : MonoBehaviour
 
 ## Samples
 
-Import **RuntimeGizmos2D Demos** from Package Manager. The sample includes:
+Import **RuntimeGizmos2D Demos** from Package Manager. It contains a single consolidated scene (`RuntimeGizmos2DFeatureDemo`) with left feature navigation, center content, and right description/parameter panel.
 
-- `00_QuickStart` - Minimal manager/store/style setup.
-- `01_ShapeGallery` - Built-in shape types, fill/stroke, dashed stroke, rotation.
-- `02_SpriteHints` - Sprite bounds hints, selection, show/hide/rebuild.
-- `03_DynamicEditing` - Drag/edit, layer visibility, camera culling, delete/reset, `HitTest`.
+Feature pages:
+
+- **Quick Start** - Minimal manager/store/style setup.
+- **Shape Gallery** - Built-in shape types, fill/stroke, dashed stroke, rotation.
+- **Sprite Hints** - Sprite bounds hints, selection, show/hide/rebuild.
+- **Dynamic Editing** - Drag/edit, layer visibility, camera culling, delete/reset, `HitTest`.
 
 ## Documentation
 

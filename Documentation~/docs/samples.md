@@ -2,12 +2,22 @@
 
 Import **RuntimeGizmos2D Demos** from Package Manager.
 
-## Included Scenes
+## Scene
 
-- `00_QuickStart` - Minimal manager/store/style setup.
-- `01_ShapeGallery` - Built-in shape types, fill/stroke, dashed stroke, rotation.
-- `02_SpriteHints` - Sprite bounds hints, selection, show/hide/rebuild.
-- `03_DynamicEditing` - Drag/edit, layer visibility, camera culling, delete/reset, `HitTest`.
+The sample uses a single consolidated scene: `RuntimeGizmos2DFeatureDemo`.
+
+Layout:
+
+- **Left**: feature page list
+- **Center**: runtime gizmo content
+- **Right**: description and parameter controls
+
+## Feature Pages
+
+- **Quick Start** - Minimal manager/store/style setup.
+- **Shape Gallery** - Built-in shape types, fill/stroke, dashed stroke, rotation.
+- **Sprite Hints** - Sprite bounds hints, selection, show/hide/rebuild.
+- **Dynamic Editing** - Drag/edit, layer visibility, camera culling, delete/reset, `HitTest`.
 
 ## Preview
 
