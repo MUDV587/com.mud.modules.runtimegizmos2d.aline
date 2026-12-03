@@ -6,9 +6,9 @@
 
 ## 功能
 
-- **形状提示** - Circle、Ellipse、Rectangle、Triangle、Sector、Line、Polygon、Polyline、Arc、Capsule、Bezier、Arrow、RoundedRectangle、Text。
+- **形状提示** - Circle、Ellipse、Rectangle、Triangle、Sector、Line、Polygon、Polyline、Arc、Capsule、Bezier、RoundedRectangle。
 - **运行时 Store** - 稳定 `GizmoId`、按类型几何存储、显式更新 API、可见性/层级/排序、Bounds，以及 best-effort `HitTest/Query`。
-- **ALINE 薄封装** - 优先复用 ALINE 原生能力（`Line`、`Polyline`、`DashedLine/DashedPolyline`、`Circle`、`Bezier`、`WirePill`、`Arrow`、`Label2D`）。
+- **ALINE 薄封装** - 优先复用 ALINE 原生能力（`Line`、`Polyline`、`DashedLine/DashedPolyline`、`Circle`、`Bezier`、`WirePill`、）。
 - **描边语义** - 屏幕像素或世界单位线宽、虚线支持，以及 ALINE `automaticJoins` 映射（`DisableAutomaticJoins`）。
 - **Game View 渲染** - 通过 ALINE runtime drawing 渲染；URP 下需要在当前 Renderer Asset 上添加 `AlineURPRenderPassFeature`。
 

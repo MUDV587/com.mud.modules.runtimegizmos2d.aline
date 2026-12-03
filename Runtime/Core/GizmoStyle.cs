@@ -17,7 +17,6 @@ namespace MUD.Modules.RuntimeGizmos2D
         // Dash: DashLength <= 0 disables dashing. Units follow StrokeSpace semantics (pixels for Screen, world for World).
         public float DashLength;
         public float DashGap;
-        public float DashOffset;
 
         public bool HasDash => DashLength > 0f && DashGap > 0f;
 
@@ -60,12 +59,11 @@ namespace MUD.Modules.RuntimeGizmos2D
             };
         }
 
-        public GizmoStyle WithDash(float dashLength, float gap, float offset = 0f)
+        public GizmoStyle WithDash(float dashLength, float gap)
         {
             var s = this;
             s.DashLength = dashLength;
             s.DashGap = gap;
-            s.DashOffset = offset;
             return s;
         }
 
@@ -85,8 +83,7 @@ namespace MUD.Modules.RuntimeGizmos2D
                 && StrokeSpace == other.StrokeSpace
                 && DisableAutomaticJoins == other.DisableAutomaticJoins
                 && DashLength.Equals(other.DashLength)
-                && DashGap.Equals(other.DashGap)
-                && DashOffset.Equals(other.DashOffset);
+                && DashGap.Equals(other.DashGap);
         }
 
         public override bool Equals(object obj) => obj is GizmoStyle other && Equals(other);
@@ -102,7 +99,6 @@ namespace MUD.Modules.RuntimeGizmos2D
                 hash = (hash * 397) ^ (DisableAutomaticJoins ? 1 : 0);
                 hash = (hash * 397) ^ DashLength.GetHashCode();
                 hash = (hash * 397) ^ DashGap.GetHashCode();
-                hash = (hash * 397) ^ DashOffset.GetHashCode();
                 return hash;
             }
         }

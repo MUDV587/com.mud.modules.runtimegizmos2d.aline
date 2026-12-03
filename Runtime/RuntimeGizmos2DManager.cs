@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -33,6 +33,11 @@ namespace MUD.Modules.RuntimeGizmos2D
         void Reset()
         {
             _cullingCamera = Camera.main;
+        }
+
+        void OnDestroy()
+        {
+            _renderer.Dispose();
         }
 
         void Update()
@@ -116,28 +121,29 @@ namespace MUD.Modules.RuntimeGizmos2D
 
             // Perspective fallback: intersect camera frustum with Z=0 plane.
             var plane = new Plane(Vector3.forward, Vector3.zero);
-            var pts = new List<float2>(4);
-            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(0, 0, 0)), pts);
-            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(1, 0, 0)), pts);
-            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(0, 1, 0)), pts);
-            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(1, 1, 0)), pts);
-            if (pts.Count == 0)
+            Span<float2> pts = stackalloc float2[4];
+            int count = 0;
+            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(0, 0, 0)), pts, ref count);
+            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(1, 0, 0)), pts, ref count);
+            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(0, 1, 0)), pts, ref count);
+            TryAddRay(plane, cam.ViewportPointToRay(new Vector3(1, 1, 0)), pts, ref count);
+            if (count == 0)
             {
                 bounds = default;
                 return false;
             }
             var b = Bounds2D.Empty;
-            for (int i = 0; i < pts.Count; i++) b.Encapsulate(pts[i]);
+            for (int i = 0; i < count; i++) b.Encapsulate(pts[i]);
             bounds = b.Expanded(padding);
             return true;
         }
 
-        static void TryAddRay(Plane plane, Ray ray, List<float2> pts)
+        static void TryAddRay(Plane plane, Ray ray, Span<float2> pts, ref int count)
         {
             if (plane.Raycast(ray, out float enter))
             {
                 var p = ray.GetPoint(enter);
-                pts.Add(new float2(p.x, p.y));
+                pts[count++] = new float2(p.x, p.y);
             }
         }
     }

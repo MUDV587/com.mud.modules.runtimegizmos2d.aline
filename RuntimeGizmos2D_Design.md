@@ -5,7 +5,7 @@
 **RuntimeGizmos2D** 是 2D 地图编辑器中的 **Sprite 基础形状提示/运行时状态展示** 系统。它借用 Gizmos 的“临时辅助显示”语义，但实现为运行时数据驱动绘制，而不是 Unity Editor `OnDrawGizmos`。
 
 ### 1.1 目标
-- 运行时创建、修改、删除 2D 形状（Circle/Ellipse/Rectangle/Triangle/Sector/Line/Polygon/Polyline/Arc/Capsule/Bezier/Arrow/RoundedRectangle/Text）。
+- 运行时创建、修改、删除 2D 形状（Circle/Ellipse/Rectangle/Triangle/Sector/Line/Polygon/Polyline/Arc/Capsule/Bezier/RoundedRectangle）。
 - 稳定 ID、按类型存储、显式修改 API、支持可见性/层级/排序。
 - 以 **ALINE** 为渲染后端，做薄封装；ALINE 有原生能力时优先复用。
 - 支持 Game View 运行时显示（URP 下需 `AlineURPRenderPassFeature`）。
@@ -44,7 +44,7 @@ RuntimeGizmos2DManager (MonoBehaviour)
 ## 4. 数据模型
 
 ### 4.1 形状类型
-`Circle, Ellipse, Rectangle, Triangle, Sector, Line, Polygon, Polyline, Arc, Capsule, Bezier, Arrow, RoundedRectangle, Text`
+`Circle, Ellipse, Rectangle, Triangle, Sector, Line, Polygon, Polyline, Arc, Capsule, Bezier, RoundedRectangle`
 
 ### 4.2 样式
 
@@ -58,8 +58,7 @@ public struct GizmoStyle
     public GizmoStrokeSpace StrokeSpace; // Screen | World
     public bool DisableAutomaticJoins;  // 默认 false = 启用 ALINE 自动连接；true = 禁用
     public float DashLength;             // <=0 关闭虚线
-    public float DashGap;
-    public float DashOffset;             // 单位跟随 StrokeSpace
+    public float DashGap;             // 单位跟随 StrokeSpace
 }
 ```
 
@@ -79,8 +78,8 @@ public struct GizmoStyle
 - 共享顶点池：Polygon/Polyline。
 
 主要 API：
-- Create：`CreateCircle/.../CreateText`
-- Update：`SetCircle/.../SetText`, `SetPolygonVertices/SetPolylineVertices`
+- Create：`CreateCircle/.../CreateRoundedRectangle`
+- Update：`SetCircle/.../SetRoundedRectangle`, `SetPolygonVertices/SetPolylineVertices`
 - Style/State：`SetStyle/SetVisible/SetLayer/SetOrder/SetStrokeWidth/SetStrokeColor/SetFillColor/SetDash/ClearDash`
 - Query：`TryGetRecord/TryGet*`, `HitTest(point, pixelsPerWorldUnit, filter)`, `Query(bounds, results, filter)`
 - Batch：`RemoveWhere`, `Clear`
@@ -104,8 +103,6 @@ HitTest/Query 为**按需 convenience API**，当前线性扫描记录；不在�
 | Polyline/Polygon stroke | `xy.Polyline` / `DashedPolyline` |
 | Bezier | `ingame.Bezier`；虚线时采样点 + `DashedPolyline` |
 | Capsule stroke | `xy.WirePill`；虚线时采样点 + `DashedPolyline` |
-| Arrow | `ingame.Arrow`（接受 ALINE 语义）；虚线时线段 + 三角头薄组合 |
-| Text | `ingame.Label2D` |
 | Fill（Triangle/Rect/Sector/Capsule/RoundedRect/Polygon/Ellipse） | ALINE `SolidTriangle/SolidCircle` + 最小三角化/扇形组合 |
 
 ### 6.3 线宽与虚线
@@ -121,7 +118,7 @@ HitTest/Query 为**按需 convenience API**，当前线性扫描记录；不在�
 ## 7. 已知限制
 
 - **Join/Cap**：受 ALINE 限制，仅 `automaticJoins`（`DisableAutomaticJoins`，默认启用）；无 Round/Square cap、无 Miter/Bevel/Round join 枚举语义。
-- **命中测试**：best-effort，按需线性扫描；Text 仍为 bounds 级别。
+- **命中测试**：best-effort，按需线性扫描。
 - **空间索引**：当前未实现；如后续出现大量对象高频 Query/HitTest，可加 Uniform Grid/Quadtree 等索引。
 - **复杂填充**：Polygon 依赖 `PolygonTriangulator`；自交多边形需调用方保证或后续增强。
 

@@ -20,18 +20,22 @@
 
 ### Shape Gallery
 - All built-in shape types.
-- Fill/Stroke toggle, stroke width control.
-- Dashed stroke, rotation, rounded/bezier/arrow/text examples.
+- Fill/Stroke/FillAndStroke, Screen/World stroke space, width presets.
+- Dash length/gap controls and ALINE automatic joins toggle.
+- Rotation, rounded/bezier examples.
 
 ### Sprite Hints
 - Primary use case: runtime sprite bounds hints.
-- Click to select, highlight selected hint.
+- Select via `HitTestScreen`, highlight selected hint.
 - Toggle visibility, rebuild hints.
 
 ### Dynamic Editing
-- Drag shapes with `HitTest`.
-- Layer visibility toggle, camera culling toggle.
-- Delete selected, reset scene.
+- Drag shapes with `HitTest`; Delete selected, Reset scene.
+- Layer visibility, SetLayer, Order, RemoveWhere.
+- Camera culling/padding/camera, DrawOnUpdate.
+- Bounds Query, render diagnostics, Created/Removed/Changed event counts.
+- Runtime style edits: stroke/fill color, stroke width, SetDash/ClearDash.
+- Locked/Static flags (data flags, not enforced by renderer).
 
 ## Controls
 

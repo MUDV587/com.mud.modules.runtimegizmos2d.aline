@@ -24,9 +24,7 @@ namespace MUD.Modules.RuntimeGizmos2D
         readonly List<Arc> _arcs = new List<Arc>();
         readonly List<Capsule> _capsules = new List<Capsule>();
         readonly List<Bezier> _beziers = new List<Bezier>();
-        readonly List<Arrow> _arrows = new List<Arrow>();
         readonly List<RoundedRectangle> _roundedRectangles = new List<RoundedRectangle>();
-        readonly List<TextLabel> _texts = new List<TextLabel>();
 
         // Parallel to geometry lists: record index for swap-back updates.
         readonly List<int> _circleRecordIndices = new List<int>();
@@ -40,9 +38,7 @@ namespace MUD.Modules.RuntimeGizmos2D
         readonly List<int> _arcRecordIndices = new List<int>();
         readonly List<int> _capsuleRecordIndices = new List<int>();
         readonly List<int> _bezierRecordIndices = new List<int>();
-        readonly List<int> _arrowRecordIndices = new List<int>();
         readonly List<int> _roundedRectangleRecordIndices = new List<int>();
-        readonly List<int> _textRecordIndices = new List<int>();
 
         readonly List<float2> _pathVertices = new List<float2>(4096);
 
@@ -75,9 +71,7 @@ namespace MUD.Modules.RuntimeGizmos2D
             _arcs.Clear(); _arcRecordIndices.Clear();
             _capsules.Clear(); _capsuleRecordIndices.Clear();
             _beziers.Clear(); _bezierRecordIndices.Clear();
-            _arrows.Clear(); _arrowRecordIndices.Clear();
             _roundedRectangles.Clear(); _roundedRectangleRecordIndices.Clear();
-            _texts.Clear(); _textRecordIndices.Clear();
             _pathVertices.Clear();
             _version++;
             for (int i = 0; i < ids.Count; i++) Removed?.Invoke(new GizmoId(ids[i]));
@@ -208,16 +202,6 @@ namespace MUD.Modules.RuntimeGizmos2D
             return id;
         }
 
-        public GizmoId CreateArrow(in Arrow geometry, in GizmoStyle style, int layerId = 0, int order = 0, GizmoFlags flags = GizmoFlags.Visible)
-        {
-            var id = AllocId();
-            int gi = _arrows.Count;
-            _arrows.Add(geometry);
-            _arrowRecordIndices.Add(-1);
-            AddRecord(id, GizmoShapeType.Arrow, gi, style, layerId, order, flags, GizmoBoundsUtility.ForArrow(geometry, GizmoBoundsUtility.StrokeExpand(style)));
-            return id;
-        }
-
         public GizmoId CreateRoundedRectangle(in RoundedRectangle geometry, in GizmoStyle style, int layerId = 0, int order = 0, GizmoFlags flags = GizmoFlags.Visible)
         {
             var id = AllocId();
@@ -225,16 +209,6 @@ namespace MUD.Modules.RuntimeGizmos2D
             _roundedRectangles.Add(geometry);
             _roundedRectangleRecordIndices.Add(-1);
             AddRecord(id, GizmoShapeType.RoundedRectangle, gi, style, layerId, order, flags, GizmoBoundsUtility.ForRoundedRectangle(geometry, GizmoBoundsUtility.StrokeExpand(style)));
-            return id;
-        }
-
-        public GizmoId CreateText(in TextLabel geometry, in GizmoStyle style, int layerId = 0, int order = 0, GizmoFlags flags = GizmoFlags.Visible)
-        {
-            var id = AllocId();
-            int gi = _texts.Count;
-            _texts.Add(geometry);
-            _textRecordIndices.Add(-1);
-            AddRecord(id, GizmoShapeType.Text, gi, style, layerId, order, flags, GizmoBoundsUtility.ForText(geometry, GizmoBoundsUtility.StrokeExpand(style)));
             return id;
         }
 
@@ -326,17 +300,16 @@ namespace MUD.Modules.RuntimeGizmos2D
             return SetStyle(id, in style);
         }
 
-        public bool SetDash(GizmoId id, float dashLength, float gap, float offset = 0f)
+        public bool SetDash(GizmoId id, float dashLength, float gap)
         {
             if (!TryGetRecord(id, out var rec)) return false;
             var style = rec.Style;
             style.DashLength = dashLength;
             style.DashGap = gap;
-            style.DashOffset = offset;
             return SetStyle(id, in style);
         }
 
-        public bool ClearDash(GizmoId id) => SetDash(id, 0f, 0f, 0f);
+        public bool ClearDash(GizmoId id) => SetDash(id, 0f, 0f);
 
         public int RemoveWhere(Func<GizmoRecord, bool> predicate)
         {
@@ -364,9 +337,7 @@ namespace MUD.Modules.RuntimeGizmos2D
         public bool SetArc(GizmoId id, in Arc g) { var geom = g; return SetShapeData(id, GizmoShapeType.Arc, loc => { _arcs[loc.DataIndex] = geom; }); }
         public bool SetCapsule(GizmoId id, in Capsule g) { var geom = g; return SetShapeData(id, GizmoShapeType.Capsule, loc => { _capsules[loc.DataIndex] = geom; }); }
         public bool SetBezier(GizmoId id, in Bezier g) { var geom = g; return SetShapeData(id, GizmoShapeType.Bezier, loc => { _beziers[loc.DataIndex] = geom; }); }
-        public bool SetArrow(GizmoId id, in Arrow g) { var geom = g; return SetShapeData(id, GizmoShapeType.Arrow, loc => { _arrows[loc.DataIndex] = geom; }); }
         public bool SetRoundedRectangle(GizmoId id, in RoundedRectangle g) { var geom = g; return SetShapeData(id, GizmoShapeType.RoundedRectangle, loc => { _roundedRectangles[loc.DataIndex] = geom; }); }
-        public bool SetText(GizmoId id, in TextLabel g) { var geom = g; return SetShapeData(id, GizmoShapeType.Text, loc => { _texts[loc.DataIndex] = geom; }); }
 
         public bool SetPolygonVertices(GizmoId id, ReadOnlySpan<float2> vertices)
         {
@@ -411,9 +382,7 @@ namespace MUD.Modules.RuntimeGizmos2D
         public bool TryGetArc(GizmoId id, out Arc g) => TryGetShapeData(id, GizmoShapeType.Arc, _arcs, out g);
         public bool TryGetCapsule(GizmoId id, out Capsule g) => TryGetShapeData(id, GizmoShapeType.Capsule, _capsules, out g);
         public bool TryGetBezier(GizmoId id, out Bezier g) => TryGetShapeData(id, GizmoShapeType.Bezier, _beziers, out g);
-        public bool TryGetArrow(GizmoId id, out Arrow g) => TryGetShapeData(id, GizmoShapeType.Arrow, _arrows, out g);
         public bool TryGetRoundedRectangle(GizmoId id, out RoundedRectangle g) => TryGetShapeData(id, GizmoShapeType.RoundedRectangle, _roundedRectangles, out g);
-        public bool TryGetText(GizmoId id, out TextLabel g) => TryGetShapeData(id, GizmoShapeType.Text, _texts, out g);
 
         public float2 GetPathVertex(int index) => _pathVertices[index];
         public int PathVertexCount => _pathVertices.Count;
@@ -517,9 +486,7 @@ namespace MUD.Modules.RuntimeGizmos2D
                 case GizmoShapeType.Arc: _arcRecordIndices[dataIndex] = recordIndex; break;
                 case GizmoShapeType.Capsule: _capsuleRecordIndices[dataIndex] = recordIndex; break;
                 case GizmoShapeType.Bezier: _bezierRecordIndices[dataIndex] = recordIndex; break;
-                case GizmoShapeType.Arrow: _arrowRecordIndices[dataIndex] = recordIndex; break;
                 case GizmoShapeType.RoundedRectangle: _roundedRectangleRecordIndices[dataIndex] = recordIndex; break;
-                case GizmoShapeType.Text: _textRecordIndices[dataIndex] = recordIndex; break;
             }
         }
 
@@ -538,9 +505,7 @@ namespace MUD.Modules.RuntimeGizmos2D
                 case GizmoShapeType.Arc: return _arcRecordIndices[dataIndex];
                 case GizmoShapeType.Capsule: return _capsuleRecordIndices[dataIndex];
                 case GizmoShapeType.Bezier: return _bezierRecordIndices[dataIndex];
-                case GizmoShapeType.Arrow: return _arrowRecordIndices[dataIndex];
                 case GizmoShapeType.RoundedRectangle: return _roundedRectangleRecordIndices[dataIndex];
-                case GizmoShapeType.Text: return _textRecordIndices[dataIndex];
                 default: return -1;
             }
         }
@@ -577,9 +542,7 @@ namespace MUD.Modules.RuntimeGizmos2D
                 case GizmoShapeType.Arc: SwapBack(_arcs, _arcRecordIndices, dataIndex, GizmoShapeType.Arc); break;
                 case GizmoShapeType.Capsule: SwapBack(_capsules, _capsuleRecordIndices, dataIndex, GizmoShapeType.Capsule); break;
                 case GizmoShapeType.Bezier: SwapBack(_beziers, _bezierRecordIndices, dataIndex, GizmoShapeType.Bezier); break;
-                case GizmoShapeType.Arrow: SwapBack(_arrows, _arrowRecordIndices, dataIndex, GizmoShapeType.Arrow); break;
                 case GizmoShapeType.RoundedRectangle: SwapBack(_roundedRectangles, _roundedRectangleRecordIndices, dataIndex, GizmoShapeType.RoundedRectangle); break;
-                case GizmoShapeType.Text: SwapBack(_texts, _textRecordIndices, dataIndex, GizmoShapeType.Text); break;
             }
         }
 
@@ -688,17 +651,12 @@ namespace MUD.Modules.RuntimeGizmos2D
                 case GizmoShapeType.Bezier:
                     var bz = _beziers[rec.DataIndex];
                     return DistanceSqPointBezier(point, bz) <= tolSq;
-                case GizmoShapeType.Arrow:
-                    var ar = _arrows[rec.DataIndex];
-                    return DistanceSqPointSegment(point, ar.Start, ar.End) <= tolSq;
                 case GizmoShapeType.RoundedRectangle:
                     var rr = _roundedRectangles[rec.DataIndex];
                     return strokeOnly ? PointNearRoundedRectangle(point, rr, tol) : PointInRoundedRectangle(point, rr);
                 case GizmoShapeType.Polyline:
                     var pl = _polylines[rec.DataIndex];
                     return DistanceSqPointPolyline(point, _pathVertices, pl.Vertices, pl.Closed) <= tolSq;
-                case GizmoShapeType.Text:
-                    return true; // bounds-only fallback
                 default:
                     return true;
             }
@@ -960,9 +918,7 @@ namespace MUD.Modules.RuntimeGizmos2D
                 case GizmoShapeType.Arc: return GizmoBoundsUtility.ForArc(_arcs[dataIndex], expand);
                 case GizmoShapeType.Capsule: return GizmoBoundsUtility.ForCapsule(_capsules[dataIndex], expand);
                 case GizmoShapeType.Bezier: return GizmoBoundsUtility.ForBezier(_beziers[dataIndex], expand);
-                case GizmoShapeType.Arrow: return GizmoBoundsUtility.ForArrow(_arrows[dataIndex], expand);
                 case GizmoShapeType.RoundedRectangle: return GizmoBoundsUtility.ForRoundedRectangle(_roundedRectangles[dataIndex], expand);
-                case GizmoShapeType.Text: return GizmoBoundsUtility.ForText(_texts[dataIndex], expand);
                 default: return Bounds2D.Empty;
             }
         }

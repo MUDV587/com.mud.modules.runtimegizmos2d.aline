@@ -122,30 +122,10 @@ namespace MUD.Modules.RuntimeGizmos2D
             return strokeExpand > 0f ? b.Expanded(strokeExpand) : b;
         }
 
-        public static Bounds2D ForArrow(in Arrow g, float strokeExpand = 0f)
-        {
-            var b = Bounds2D.Empty;
-            b.Encapsulate(g.Start);
-            b.Encapsulate(g.End);
-            // Conservative head bounds.
-            float head = math.max(math.max(0f, g.HeadLength), math.max(0f, g.HeadWidth));
-            float expand = strokeExpand + head;
-            return expand > 0f ? b.Expanded(expand) : b;
-        }
-
         public static Bounds2D ForRoundedRectangle(in RoundedRectangle g, float strokeExpand = 0f)
         {
             // Rounded rect is inside its bounding rectangle; use rectangle bounds.
             return ForRectangle(new Rectangle { Center = g.Center, Size = g.Size, Rotation = g.Rotation }, strokeExpand);
-        }
-
-        public static Bounds2D ForText(in TextLabel g, float strokeExpand = 0f)
-        {
-            // Approximate text bounds; without font metrics this is conservative.
-            float size = math.max(1f, g.Size);
-            int len = g.Text?.Length ?? 0;
-            float2 ext = new float2(size * 0.6f * len * 0.5f, size * 0.6f) + new float2(strokeExpand);
-            return new Bounds2D(g.Position - ext, g.Position + ext);
         }
 
         public static float2 EvalBezier(in Bezier g, float t)

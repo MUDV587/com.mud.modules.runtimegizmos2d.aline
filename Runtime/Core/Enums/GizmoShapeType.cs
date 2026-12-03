@@ -13,8 +13,6 @@ namespace MUD.Modules.RuntimeGizmos2D
         Arc = 8,
         Capsule = 9,
         Bezier = 10,
-        Arrow = 11,
-        RoundedRectangle = 12,
-        Text = 13,
+        RoundedRectangle = 11,
     }
 }

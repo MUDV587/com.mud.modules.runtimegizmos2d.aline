@@ -11,11 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of `MUD.Modules.RuntimeGizmos2D`.
 - `GizmoStore` runtime-only shape store with stable `GizmoId`, typed geometry storage, bounds, visibility/layer/order, and best-effort `HitTest/Query`.
-- Shape types: Circle, Ellipse, Rectangle, Triangle, Sector, Line, Polygon, Polyline, Arc, Capsule, Bezier, Arrow, RoundedRectangle, Text.
-- `GizmoStyle` with Fill/Stroke/FillAndStroke, Screen/World stroke space, ALINE `automaticJoins` mapping (`DisableAutomaticJoins`), and dash support.
-- `AlineGizmoRenderer` thin ALINE-backed renderer with screen-pixel stroke width, view culling, draw-order sorting, and render diagnostics.
+- Shape types: Circle, Ellipse, Rectangle, Triangle, Sector, Line, Polygon, Polyline, Arc, Capsule, Bezier, RoundedRectangle.
+- `GizmoStyle` with Fill/Stroke/FillAndStroke, Screen/World stroke space, ALINE `automaticJoins` mapping (`DisableAutomaticJoins`), and dash support (length/gap, ALINE native dashed rendering).
+- `AlineGizmoRenderer` thin ALINE-backed renderer with screen-pixel stroke width, view culling, draw-order sorting, render diagnostics, and native buffer reuse.
 - `RuntimeGizmos2DManager` MonoBehaviour for easy runtime integration, camera culling, and screen hit testing.
 - `RuntimeGizmos2D Demos` sample: single consolidated scene with feature pages (Quick Start, Shape Gallery, Sprite Hints, Dynamic Editing).
+
+### Changed
+
+- Dashed strokes use ALINE native `DashedLine/DashedPolyline`; `GizmoStyle` dash API is `WithDash(length, gap)` / `SetDash(id, length, gap)`.
+- `IGizmoRenderer` implements `IDisposable`; `AlineGizmoRenderer` disposes native buffers and `RuntimeGizmos2DManager` disposes its renderer on destroy.
+- Capsule stroke-only solid paths skip unnecessary point sampling.
 
 ### Notes
 

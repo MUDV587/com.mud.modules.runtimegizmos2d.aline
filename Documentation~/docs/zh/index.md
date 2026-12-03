@@ -6,7 +6,7 @@
 
 ## 特性
 
-- 运行时 2D 形状提示：Circle、Ellipse、Rectangle、Triangle、Sector、Line、Polygon、Polyline、Arc、Capsule、Bezier、Arrow、RoundedRectangle、Text
+- 运行时 2D 形状提示：Circle、Ellipse、Rectangle、Triangle、Sector、Line、Polygon、Polyline、Arc、Capsule、Bezier、RoundedRectangle
 - 稳定 `GizmoId` 的 Store，显式更新 API
 - 屏幕像素/世界单位描边宽度、虚线支持、ALINE `automaticJoins`
 - 相机裁剪与渲染诊断

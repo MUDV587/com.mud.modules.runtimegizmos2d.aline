@@ -10,13 +10,14 @@ namespace MUD.Modules.RuntimeGizmos2D
     /// Thin ALINE-backed renderer for RuntimeGizmos2D. Draws in XY plane.
     /// Reuses ALINE primitives where available; only composes minimal geometry when ALINE lacks a 2D primitive.
     /// </summary>
-    public sealed class AlineGizmoRenderer : IGizmoRenderer
+    public sealed class AlineGizmoRenderer : IGizmoRenderer, System.IDisposable
     {
         readonly List<float2> _vertexBuffer = new List<float2>(256);
         readonly List<Vector3> _vector3Buffer = new List<Vector3>(256);
         readonly List<int> _triIndices = new List<int>(512);
         readonly List<int> _drawOrder = new List<int>(256);
         readonly RecordOrderComparer _orderComparer = new RecordOrderComparer();
+        NativeArray<float2> _polylineNative;
 
         public int LastDrawnCount { get; private set; }
         /// <summary>Number of records culled by view-bounds test in the last Draw call.</summary>
@@ -124,17 +125,9 @@ namespace MUD.Modules.RuntimeGizmos2D
                     if (store.TryGetBezier(rec.Id, out var bezier))
                         DrawBezier(in bezier, style, stroke ? strokeColor : fillColor, in context);
                     break;
-                case GizmoShapeType.Arrow:
-                    if (store.TryGetArrow(rec.Id, out var arrow))
-                        DrawArrow(in arrow, style, stroke ? strokeColor : fillColor, in context);
-                    break;
                 case GizmoShapeType.RoundedRectangle:
                     if (store.TryGetRoundedRectangle(rec.Id, out var rr))
                         DrawRoundedRectangle(in rr, fill, stroke, style, fillColor, strokeColor, in context);
-                    break;
-                case GizmoShapeType.Text:
-                    if (store.TryGetText(rec.Id, out var text))
-                        DrawText(in text, style);
                     break;
             }
 
@@ -169,8 +162,13 @@ namespace MUD.Modules.RuntimeGizmos2D
         static float ResolveDashValue(float value, in GizmoStyle style, in GizmoRenderContext ctx)
         {
             if (value <= 0f) return value;
-            if (style.StrokeSpace == GizmoStrokeSpace.World && ctx.PixelsPerWorldUnit > 0f)
-                return value * ctx.PixelsPerWorldUnit;
+            // ALINE DashedLine/DashedPolyline expect dash/gap in world units.
+            if (style.StrokeSpace == GizmoStrokeSpace.Screen)
+            {
+                if (ctx.PixelsPerWorldUnit > 0.0001f)
+                    return value / ctx.PixelsPerWorldUnit;
+                return value * 0.01f; // fallback when ppwu unknown
+            }
             return value;
         }
 
@@ -296,7 +294,9 @@ namespace MUD.Modules.RuntimeGizmos2D
 
         void DrawCapsule(in Capsule capsule, bool fill, bool stroke, in GizmoStyle style, Color fillColor, Color strokeColor, in GizmoRenderContext context)
         {
-            BuildCapsulePoints(capsule, _vertexBuffer);
+            bool needPoints = fill || (stroke && style.HasDash);
+            if (needPoints)
+                BuildCapsulePoints(capsule, _vertexBuffer);
             if (fill) FillPolygon(_vertexBuffer, fillColor);
             if (stroke)
             {
@@ -352,30 +352,6 @@ namespace MUD.Modules.RuntimeGizmos2D
             PopColor();
         }
 
-        void DrawArrow(in Arrow arrow, in GizmoStyle style, Color color, in GizmoRenderContext context)
-        {
-            float2 dir = arrow.End - arrow.Start;
-            float len = math.length(dir);
-            if (len < 0.0001f) return;
-
-            float2 n = dir / len;
-            float headLen = arrow.HeadLength > 0f ? arrow.HeadLength : math.min(len * 0.25f, 0.35f);
-            headLen = math.clamp(headLen, 0.0001f, len * 0.95f);
-            float headWid = arrow.HeadWidth > 0f ? arrow.HeadWidth : headLen * 0.6f;
-            float2 basePt = arrow.End - n * headLen;
-            float2 perp = new float2(-n.y, n.x) * (headWid * 0.5f);
-
-            DrawLine(arrow.Start, basePt, style, color, true, in context);
-            PushColor(color);
-            Drawing.Draw.ingame.xy.SolidTriangle(arrow.End, basePt + perp, basePt - perp);
-            // Draw head edges with the line shader to avoid color/AA mismatch vs shaft.
-            float2 left = basePt + perp;
-            float2 right = basePt - perp;
-            Drawing.Draw.ingame.xy.Line(left, arrow.End);
-            Drawing.Draw.ingame.xy.Line(arrow.End, right);
-            PopColor();
-        }
-
         void DrawRoundedRectangle(in RoundedRectangle rr, bool fill, bool stroke, in GizmoStyle style, Color fillColor, Color strokeColor, in GizmoRenderContext context)
         {
             BuildRoundedRectanglePoints(rr, _vertexBuffer);
@@ -383,29 +359,20 @@ namespace MUD.Modules.RuntimeGizmos2D
             if (stroke) StrokePolyline(_vertexBuffer, true, style, strokeColor, in context);
         }
 
-        static void DrawText(in TextLabel text, in GizmoStyle style)
-        {
-            string s = text.Text ?? string.Empty;
-            if (s.Length == 0) return;
-            Color color = style.RenderMode == GizmoRenderMode.Fill ? (Color)style.FillColor : (Color)style.StrokeColor;
-            float size = text.Size > 0f ? text.Size : math.max(8f, style.StrokeWidth * 6f);
-            Drawing.Draw.ingame.Label2D(new float3(text.Position.x, text.Position.y, 0f), s, size, color);
-        }
-
         void DrawLine(float2 a, float2 b, in GizmoStyle style, Color color, bool stroke, in GizmoRenderContext context)
         {
             if (!stroke) return;
+            PushColor(color);
             if (style.HasDash)
             {
                 float dash = math.max(0.01f, ResolveDashValue(style.DashLength, style, in context));
                 float gap = math.max(0.01f, ResolveDashValue(style.DashGap, style, in context));
-                PushColor(color);
                 Drawing.Draw.ingame.xy.DashedLine(a, b, dash, gap);
-                PopColor();
-                return;
             }
-            PushColor(color);
-            Drawing.Draw.ingame.xy.Line(a, b);
+            else
+            {
+                Drawing.Draw.ingame.xy.Line(a, b);
+            }
             PopColor();
         }
 
@@ -413,49 +380,43 @@ namespace MUD.Modules.RuntimeGizmos2D
         {
             int count = vertices.Count;
             if (count < 2) return;
-
+            bool closeJoin = closed && count > 2;
             if (style.HasDash)
-            {
-                float dash = math.max(0.01f, ResolveDashValue(style.DashLength, style, in context));
-                float gap = math.max(0.01f, ResolveDashValue(style.DashGap, style, in context));
-                _vector3Buffer.Clear();
-                for (int i = 0; i < count; i++)
-                    _vector3Buffer.Add(new Vector3(vertices[i].x, vertices[i].y, 0f));
-                if (closed && count > 2)
-                    _vector3Buffer.Add(_vector3Buffer[0]);
-                PushColor(color);
-                Drawing.Draw.ingame.DashedPolyline(_vector3Buffer, dash, gap);
-                if (closed && count > 2)
-                {
-                    float strokePx = ResolveStrokeWidth(style, context);
-                    float ppwu = context.PixelsPerWorldUnit;
-                    if (strokePx > 0f && ppwu > 0.0001f)
-                    {
-                        float radius = strokePx * 0.5f / ppwu;
-                        Drawing.Draw.ingame.xy.SolidCircle(vertices[0], radius);
-                    }
-                }
-                PopColor();
-                return;
-            }
+                StrokeDashedPolyline(vertices, count, closed && count > 2, style, color, in context);
+            else
+                StrokeSolidPolyline(vertices, count, closed, color);
+        }
 
-            var tmp = new NativeArray<float2>(count, Allocator.Temp, NativeArrayOptions.UninitializedMemory);
-            for (int i = 0; i < count; i++) tmp[i] = vertices[i];
+        void StrokeDashedPolyline(IReadOnlyList<float2> vertices, int count, bool closeJoin, in GizmoStyle style, Color color, in GizmoRenderContext context)
+        {
+            float dash = math.max(0.01f, ResolveDashValue(style.DashLength, style, in context));
+            float gap = math.max(0.01f, ResolveDashValue(style.DashGap, style, in context));
+            _vector3Buffer.Clear();
+            for (int i = 0; i < count; i++)
+                _vector3Buffer.Add(new Vector3(vertices[i].x, vertices[i].y, 0f));
+            if (closeJoin)
+                _vector3Buffer.Add(_vector3Buffer[0]);
             PushColor(color);
-            Drawing.Draw.ingame.xy.Polyline(tmp, closed);
-            if (closed && count > 2)
-            {
-                float strokePx = ResolveStrokeWidth(style, context);
-                float ppwu = context.PixelsPerWorldUnit;
-                if (strokePx > 0f && ppwu > 0.0001f)
-                {
-                    // ALINE Polyline draws separate Lines; the closing corner (last->first) is not auto-joined.
-                    float radius = strokePx * 0.5f / ppwu;
-                    Drawing.Draw.ingame.xy.SolidCircle(vertices[0], radius);
-                }
-            }
+            Drawing.Draw.ingame.xy.DashedPolyline(_vector3Buffer, dash, gap);
             PopColor();
-            tmp.Dispose();
+        }
+
+        void StrokeSolidPolyline(IReadOnlyList<float2> vertices, int count, bool closed, Color color)
+        {
+            // ALINE 2D polyline does not auto-join the closing corner. For closed shapes,
+            // append [p0,p1] and draw non-cycled so the closing corner becomes an interior join.
+            bool closeJoin = closed && count > 2;
+            int drawCount = closeJoin ? count + 2 : count;
+            EnsurePolylineNative(drawCount);
+            for (int i = 0; i < count; i++) _polylineNative[i] = vertices[i];
+            if (closeJoin)
+            {
+                _polylineNative[count] = vertices[0];
+                _polylineNative[count + 1] = vertices[1];
+            }
+            PushColor(color);
+            Drawing.Draw.ingame.xy.Polyline(_polylineNative.GetSubArray(0, drawCount), closeJoin ? false : closed);
+            PopColor();
         }
 
         void StrokePolyline(float2 a, float2 b, float2 c, bool closed, in GizmoStyle style, Color color, in GizmoRenderContext context)
@@ -563,6 +524,19 @@ namespace MUD.Modules.RuntimeGizmos2D
             float r = math.cmax(math.abs(radii));
             int s = (int)math.ceil(math.max(0f, r) * 2f * math.PI / 0.2f);
             return math.clamp(s, 24, 128);
+        }
+
+        void EnsurePolylineNative(int required)
+        {
+            if (_polylineNative.IsCreated && _polylineNative.Length >= required) return;
+            if (_polylineNative.IsCreated) _polylineNative.Dispose();
+            int cap = math.max(64, math.ceilpow2(required));
+            _polylineNative = new NativeArray<float2>(cap, Allocator.Persistent, NativeArrayOptions.UninitializedMemory);
+        }
+
+        public void Dispose()
+        {
+            if (_polylineNative.IsCreated) _polylineNative.Dispose();
         }
 
         sealed class RecordOrderComparer : IComparer<int>

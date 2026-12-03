@@ -6,9 +6,9 @@ Runtime 2D gizmo/shape hint system for Unity sprite/map editors. Runtime-only, n
 
 ## Features
 
-- **Shape Hints** - Circle, Ellipse, Rectangle, Triangle, Sector, Line, Polygon, Polyline, Arc, Capsule, Bezier, Arrow, RoundedRectangle, Text.
+- **Shape Hints** - Circle, Ellipse, Rectangle, Triangle, Sector, Line, Polygon, Polyline, Arc, Capsule, Bezier, RoundedRectangle.
 - **Runtime Store** - Stable `GizmoId`, typed geometry storage, explicit update APIs, visibility/layer/order, bounds, and best-effort `HitTest/Query`.
-- **Thin ALINE Wrapper** - Reuses ALINE primitives where available (`Line`, `Polyline`, `DashedLine/DashedPolyline`, `Circle`, `Bezier`, `WirePill`, `Arrow`, `Label2D`).
+- **Thin ALINE Wrapper** - Reuses ALINE primitives where available (`Line`, `Polyline`, `DashedLine/DashedPolyline`, `Circle`, `Bezier`, `WirePill`).
 - **Stroke Semantics** - Screen-pixel or world-unit stroke width, dash support, and ALINE `automaticJoins` (`DisableAutomaticJoins`).
 - **Game View Rendering** - Renders through ALINE runtime drawing; URP requires `AlineURPRenderPassFeature`.
 
@@ -87,7 +87,7 @@ public sealed class RuntimeGizmos2DExample : MonoBehaviour
 
 - **Thin wrapper**: ALINE native capabilities are reused first. ALINE has no line cap/join style enums; this package exposes `GizmoStyle.DisableAutomaticJoins` only.
 - **Stroke space**: `GizmoStrokeSpace.Screen` keeps constant screen-pixel width when zooming. `GizmoStrokeSpace.World` is converted using camera `PixelsPerWorldUnit`.
-- **HitTest/Query**: Best-effort convenience APIs; linear scan, not on the render path. Text hit testing is bounds-based.
+- **HitTest/Query**: Best-effort convenience APIs; linear scan, not on the render path.
 - **No persistence**: RuntimeGizmos2D is runtime-only state display.
 - **URP**: Game View runtime drawing requires `AlineURPRenderPassFeature` on the active Renderer Asset.
 
