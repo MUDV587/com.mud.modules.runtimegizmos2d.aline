@@ -1,7 +1,7 @@
 using System;
 using Unity.Mathematics;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     [Serializable]
     public struct Bounds2D : IEquatable<Bounds2D>

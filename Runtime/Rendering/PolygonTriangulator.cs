@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Unity.Mathematics;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     /// <summary>
     /// Simple ear-clipping triangulator for non-self-intersecting simple polygons (v1).

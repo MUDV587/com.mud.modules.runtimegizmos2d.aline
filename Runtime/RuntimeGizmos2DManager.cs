@@ -2,7 +2,7 @@ using System;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     /// <summary>
     /// Runtime component that owns a GizmoStore and renders it with ALINE every frame.

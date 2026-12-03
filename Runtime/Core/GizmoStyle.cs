@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     [Serializable]
     public struct GizmoStyle : IEquatable<GizmoStyle>

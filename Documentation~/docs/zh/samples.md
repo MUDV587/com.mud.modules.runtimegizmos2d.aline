@@ -1,6 +1,6 @@
 # 示例
 
-在 Package Manager 中导入 **RuntimeGizmos2D Demos**。
+在 Package Manager 中导入 **RuntimeGizmos2D Aline Demos**。
 
 ## 场景
 

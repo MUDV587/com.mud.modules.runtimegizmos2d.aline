@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Unity.Mathematics;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     public static class GizmoBoundsUtility
     {

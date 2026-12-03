@@ -43,7 +43,7 @@
 4. 输入：
 
 ```text
-https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0
+https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0
 ```
 
 ### manifest.json
@@ -51,7 +51,7 @@ https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0
 在 `Packages/manifest.json` 中添加：
 
 ```json
-"com.mud.modules.runtimegizmos2d": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0"
+"com.mud.modules.runtimegizmos2d.aline": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0"
 ```
 
 ## 快速开始
@@ -93,7 +93,7 @@ public sealed class RuntimeGizmos2DExample : MonoBehaviour
 
 ## 示例
 
-在 Package Manager 中导入 **RuntimeGizmos2D Demos**。示例为单个整合场景（`RuntimeGizmos2DFeatureDemo`），采用左侧功能导航、中间内容展示、右侧说明/参数面板的布局。
+在 Package Manager 中导入 **RuntimeGizmos2D Aline Demos**。示例为单个整合场景（`RuntimeGizmos2DFeatureDemo`），采用左侧功能导航、中间内容展示、右侧说明/参数面板的布局。
 
 功能页：
 

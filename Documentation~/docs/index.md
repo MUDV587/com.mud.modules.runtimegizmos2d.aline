@@ -14,6 +14,6 @@
 
 ## Package
 
-- **Name**: `com.mud.modules.runtimegizmos2d`
+- **Name**: `com.mud.modules.runtimegizmos2d.aline`
 - **Unity**: 2022.3 LTS+
 - **Dependencies**: `com.arongranberg.aline`, `com.unity.mathematics`

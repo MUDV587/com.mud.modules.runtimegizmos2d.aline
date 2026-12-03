@@ -1,6 +1,6 @@
 {
-  "name": "MUD.Modules.RuntimeGizmos2D",
-  "rootNamespace": "MUD.Modules.RuntimeGizmos2D",
+  "name": "MUD.Modules.RuntimeGizmos2D.Aline",
+  "rootNamespace": "MUD.Modules.RuntimeGizmos2D.Aline",
   "references": [
     "ALINE",
     "Unity.Mathematics",

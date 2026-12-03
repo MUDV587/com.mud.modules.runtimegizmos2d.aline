@@ -14,6 +14,6 @@
 
 ## 包信息
 
-- **名称**: `com.mud.modules.runtimegizmos2d`
+- **名称**: `com.mud.modules.runtimegizmos2d.aline`
 - **Unity**: 2022.3 LTS+
 - **依赖**: `com.arongranberg.aline`, `com.unity.mathematics`

@@ -1,8 +1,8 @@
 {
-  "name": "MUD.Modules.RuntimeGizmos2D.Editor.Tests",
-  "rootNamespace": "MUD.Modules.RuntimeGizmos2D.Editor.Tests",
+  "name": "MUD.Modules.RuntimeGizmos2D.Aline.Editor.Tests",
+  "rootNamespace": "MUD.Modules.RuntimeGizmos2D.Aline.Editor.Tests",
   "references": [
-    "MUD.Modules.RuntimeGizmos2D",
+    "MUD.Modules.RuntimeGizmos2D.Aline",
     "Unity.Mathematics"
   ],
   "includePlatforms": [

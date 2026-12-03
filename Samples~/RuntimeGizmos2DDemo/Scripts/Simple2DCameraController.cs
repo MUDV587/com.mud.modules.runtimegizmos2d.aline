@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MUD.Modules.RuntimeGizmos2D.Samples
+namespace MUD.Modules.RuntimeGizmos2D.Aline.Samples
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Camera))]

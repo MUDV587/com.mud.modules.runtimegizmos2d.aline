@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using Unity.Mathematics;
 
-namespace MUD.Modules.RuntimeGizmos2D.Editor.Tests
+namespace MUD.Modules.RuntimeGizmos2D.Aline.Editor.Tests
 {
     public class GizmoStoreTests
     {

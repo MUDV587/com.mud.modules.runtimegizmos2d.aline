@@ -1,6 +1,6 @@
 using Unity.Mathematics;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     public struct Arc
     {

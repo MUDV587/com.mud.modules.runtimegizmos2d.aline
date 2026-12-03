@@ -1,6 +1,6 @@
 using System;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     [Serializable]
     public struct Polyline

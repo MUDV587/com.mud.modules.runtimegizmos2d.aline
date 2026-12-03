@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace MUD.Modules.RuntimeGizmos2D.Samples
+namespace MUD.Modules.RuntimeGizmos2D.Aline.Samples
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Camera))]

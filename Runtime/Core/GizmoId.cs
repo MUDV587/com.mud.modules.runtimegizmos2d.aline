@@ -1,6 +1,6 @@
 using System;
 
-namespace MUD.Modules.RuntimeGizmos2D
+namespace MUD.Modules.RuntimeGizmos2D.Aline
 {
     /// <summary>
     /// Stable runtime identifier for a gizmo shape. Not an array index.

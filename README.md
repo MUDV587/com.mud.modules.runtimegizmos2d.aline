@@ -43,7 +43,7 @@ Runtime 2D gizmo/shape hint system for Unity sprite/map editors. Runtime-only, n
 4. Enter:
 
 ```text
-https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0
+https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0
 ```
 
 ### manifest.json
@@ -51,7 +51,7 @@ https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0
 Add this entry to `Packages/manifest.json`:
 
 ```json
-"com.mud.modules.runtimegizmos2d": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0"
+"com.mud.modules.runtimegizmos2d.aline": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0"
 ```
 
 ## Quick Start
@@ -93,7 +93,7 @@ public sealed class RuntimeGizmos2DExample : MonoBehaviour
 
 ## Samples
 
-Import **RuntimeGizmos2D Demos** from Package Manager. It contains a single consolidated scene (`RuntimeGizmos2DFeatureDemo`) with left feature navigation, center content, and right description/parameter panel.
+Import **RuntimeGizmos2D Aline Demos** from Package Manager. It contains a single consolidated scene (`RuntimeGizmos2DFeatureDemo`) with left feature navigation, center content, and right description/parameter panel.
 
 Feature pages:
 

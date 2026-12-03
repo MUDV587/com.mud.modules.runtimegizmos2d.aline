@@ -1,8 +1,8 @@
-# RuntimeGizmos2D Demos
+# RuntimeGizmos2D Aline Demos
 
 ## Import & Play
 
-1. Open **Package Manager** > `MUD.Modules.RuntimeGizmos2D` > **Samples** > import **RuntimeGizmos2D Demos**.
+1. Open **Package Manager** > `MUD.Modules.RuntimeGizmos2D` > **Samples** > import **RuntimeGizmos2D Aline Demos**.
 2. Open `RuntimeGizmos2DFeatureDemo.unity`.
 3. Enter Play Mode.
 

@@ -1,7 +1,7 @@
 {
-  "name": "com.mud.modules.runtimegizmos2d",
+  "name": "com.mud.modules.runtimegizmos2d.aline",
   "version": "0.1.0",
-  "displayName": "MUD.Modules.RuntimeGizmos2D",
+  "displayName": "MUD.Modules.RuntimeGizmos2D.Aline",
   "description": "Runtime 2D gizmo/shape hint system for sprite/map editors. No persistence; thin ALINE-backed rendering.",
   "unity": "2022.3",
   "license": "MIT",
@@ -9,11 +9,11 @@
   "type": "library",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git"
+    "url": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git"
   },
-  "documentationUrl": "https://mudv587.github.io/com.mud.modules.runtimegizmos2d/",
-  "changelogUrl": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d/blob/main/CHANGELOG.md",
-  "licensesUrl": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d/blob/main/LICENSE",
+  "documentationUrl": "https://mudv587.github.io/com.mud.modules.runtimegizmos2d.aline/",
+  "changelogUrl": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline/blob/main/LICENSE",
   "dependencies": {
     "com.arongranberg.aline": "1.7.8",
     "com.unity.mathematics": "1.2.6"
@@ -33,7 +33,7 @@
   },
   "samples": [
     {
-      "displayName": "RuntimeGizmos2D Demos",
+      "displayName": "RuntimeGizmos2D Aline Demos",
       "description": "Single-scene consolidated demo with feature pages: quick start, shape gallery, sprite hints, dynamic editing.",
       "path": "Samples~/RuntimeGizmos2DDemo"
     }

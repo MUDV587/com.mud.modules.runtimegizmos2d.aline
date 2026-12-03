@@ -1,6 +1,6 @@
 # Samples
 
-Import **RuntimeGizmos2D Demos** from Package Manager.
+Import **RuntimeGizmos2D Aline Demos** from Package Manager.
 
 ## Scene
 

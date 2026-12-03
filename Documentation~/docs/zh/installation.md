@@ -15,7 +15,7 @@
 4. 输入：
 
 ```text
-https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0
+https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0
 ```
 
 ## manifest.json
@@ -23,5 +23,5 @@ https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0
 在 `Packages/manifest.json` 中添加：
 
 ```json
-"com.mud.modules.runtimegizmos2d": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.git#v0.1.0"
+"com.mud.modules.runtimegizmos2d.aline": "https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0"
 ```

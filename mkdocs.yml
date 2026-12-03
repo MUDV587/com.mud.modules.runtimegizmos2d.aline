@@ -1,7 +1,7 @@
-site_name: MUD RuntimeGizmos2D
+site_name: MUD RuntimeGizmos2D (ALINE)
 site_description: Runtime 2D gizmo/shape hint system for Unity sprite/map editors. Thin ALINE-backed rendering.
-repo_url: https://github.com/MUDV587/com.mud.modules.runtimegizmos2d
-repo_name: MUDV587/com.mud.modules.runtimegizmos2d
+repo_url: https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline
+repo_name: MUDV587/com.mud.modules.runtimegizmos2d.aline
 
 docs_dir: Documentation~/docs
 
