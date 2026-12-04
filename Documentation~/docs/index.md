@@ -17,3 +17,7 @@
 - **Name**: `com.mud.modules.runtimegizmos2d.aline`
 - **Unity**: 2022.3 LTS+
 - **Dependencies**: `com.arongranberg.aline`, `com.unity.mathematics`
+
+## Related
+
+- **[MUD.Modules.RuntimeGizmos2D.Shapes](https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.shapes)** - Independent Shapes-backed implementation with the same core structure, adapted for Shapes capabilities.

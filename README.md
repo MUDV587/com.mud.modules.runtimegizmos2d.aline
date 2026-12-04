@@ -61,7 +61,7 @@ Add `RuntimeGizmos2DManager` to an orthographic camera:
 ```csharp
 using Unity.Mathematics;
 using UnityEngine;
-using MUD.Modules.RuntimeGizmos2D;
+using MUD.Modules.RuntimeGizmos2D.Aline;
 
 public sealed class RuntimeGizmos2DExample : MonoBehaviour
 {
@@ -106,6 +106,10 @@ Feature pages:
 
 - **Design doc**: [RuntimeGizmos2D_Design.md](./RuntimeGizmos2D_Design.md)
 - **Changelog**: [CHANGELOG.md](./CHANGELOG.md)
+
+## Related Packages
+
+- **[MUD.Modules.RuntimeGizmos2D.Shapes](https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.shapes)** - Independent Shapes-backed implementation with the same core structure, adapted for Shapes capabilities (DashOffset, EndCap/Join, etc.).
 
 ## License
 

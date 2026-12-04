@@ -61,7 +61,7 @@ https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.aline.git#v0.1.0
 ```csharp
 using Unity.Mathematics;
 using UnityEngine;
-using MUD.Modules.RuntimeGizmos2D;
+using MUD.Modules.RuntimeGizmos2D.Aline;
 
 public sealed class RuntimeGizmos2DExample : MonoBehaviour
 {
@@ -106,6 +106,10 @@ public sealed class RuntimeGizmos2DExample : MonoBehaviour
 
 - **设计文档**: [RuntimeGizmos2D_Design.md](./RuntimeGizmos2D_Design.md)
 - **变更日志**: [CHANGELOG.md](./CHANGELOG.md)
+
+## 相关包
+
+- **[MUD.Modules.RuntimeGizmos2D.Shapes](https://github.com/MUDV587/com.mud.modules.runtimegizmos2d.shapes)** - 独立的 Shapes 后端实现，核心结构一致，并针对 Shapes 能力（DashOffset、EndCap/Join 等）做了适配。
 
 ## 许可证
 
